@@ -1,6 +1,3 @@
-// Data imports
-import { cli } from "#application";
-
 // External libraries imports
 import { BoxRenderable, TextRenderable } from "@opentui/core";
 
@@ -41,7 +38,7 @@ const window: BlankWindow = {
 		}),
 	],
 
-	createWindow: () => {
+	createWindow: (cli) => {
 		/**
 		 * Base renderable all other renderables are added to
 		 * @see {@linkcode BoxRenderable}
