@@ -1,11 +1,11 @@
+// External library imports
+import { ActionRowBuilder, AnyComponentBuilder, ComponentType } from "discord.js";
+
 // Class & type imports
 import { ActionRowCreateOptions, SavedActionRow, SavedMessageComponent, SavedModalComponent } from "../../../types";
 
 // Data imports
 import { components } from "#variables";
-
-// External libraries imports
-import { ActionRowBuilder, AnyComponentBuilder, ComponentType } from "discord.js";
 
 /** Template for action row */
 const actionRow: SavedActionRow = {
@@ -20,9 +20,7 @@ const actionRow: SavedActionRow = {
 		for (const includedComponent of this.includedComponents) {
 			/** Component that should be added */
 			const component = components[includedComponent.type]?.get(includedComponent.name) as
-				| SavedMessageComponent
-				| SavedModalComponent
-				| undefined;
+				SavedMessageComponent | SavedModalComponent | undefined;
 
 			if (!component) {
 				throw Error(`Found no component with name '${includedComponent.name}'`);

@@ -1,9 +1,9 @@
-// External libraries imports
+// External library imports
 import { Renderable } from "@opentui/core";
 
-// Internal module imports
+// Class & type imports
 import { BlankWindow } from "./BlankWindow";
-import { ButtonRenderable } from "../classes/ButtonRenderable";
+import { ButtonRenderable } from "../classes";
 
 /**
  * Window that can be displayed in the main area of the CLI.
@@ -14,17 +14,17 @@ export interface Window extends Omit<BlankWindow, "createMenuOptions" | "createW
 	 * The content displayed in the window.
 	 * @see {@linkcode Renderable}
 	 */
-	content: Renderable;
+	readonly content: Renderable;
 
 	/**
 	 * The renderable to focus when the window becomes active.
 	 * @see {@linkcode Renderable}
 	 */
-	focusTarget: Renderable;
+	readonly focusTarget: Renderable;
 
 	/**
 	 * Options of the context menu at the bottom.
 	 * @see {@linkcode ButtonRenderable}
 	 */
-	menuOptions: ButtonRenderable[];
+	readonly menuOptions: ButtonRenderable[];
 }

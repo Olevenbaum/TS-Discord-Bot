@@ -1,11 +1,11 @@
+// Module imports
+import notify from "../../modules/notification";
+
 // Class & type imports
 import { ConsoleCommand } from "../../types";
 
 // Data imports
-import { cli, client } from "#application";
-
-// Module imports
-import notify from "../../modules/notification";
+import { cli, client, database } from "#application";
 
 /** Console command to terminate the bot and exit the console */
 const consoleCommand: ConsoleCommand = {
@@ -17,6 +17,7 @@ const consoleCommand: ConsoleCommand = {
 		await notify("Shutting down...", "INFORMATION", `I'm tired and need to rest... See you! ZzZzZz...`, 6);
 
 		await client.destroy();
+		await database?.close();
 
 		cli.saveLogs();
 		cli.destroy();

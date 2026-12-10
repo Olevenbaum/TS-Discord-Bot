@@ -1,4 +1,4 @@
-// External libraries imports
+// External library imports
 import {
 	ApplicationCommandType,
 	AutocompleteInteraction,
@@ -9,7 +9,7 @@ import {
 	type SlashCommandSubcommandsOnlyBuilder,
 } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedApplicationCommand } from "./SavedApplicationCommand";
 
 /**
@@ -28,7 +28,7 @@ export interface SavedChatInputCommand extends SavedApplicationCommand {
 	 * @see {@linkcode SlashCommandSubcommandGroupBuilder}
 	 * @see {@linkcode SlashCommandSubcommandsOnlyBuilder}
 	 */
-	data:
+	readonly data:
 		| SlashCommandBuilder
 		| SlashCommandOptionsOnlyBuilder
 		| SlashCommandSubcommandGroupBuilder
@@ -39,12 +39,12 @@ export interface SavedChatInputCommand extends SavedApplicationCommand {
 	 * @override
 	 * @see {@linkcode ApplicationCommandType.ChatInput}
 	 */
-	type: ApplicationCommandType.ChatInput;
+	readonly type: ApplicationCommandType.ChatInput;
 
 	/**
 	 * Optional handler for autocomplete interactions on this slash command. Called when users are typing in command
 	 * options to provide suggestions. Only needed if the command has options that support autocomplete.
-	 * @param interaction - The autocomplete interaction to handle.
+	 * @param interaction The autocomplete interaction to handle.
 	 * @see {@linkcode AutocompleteInteraction}
 	 */
 	autocomplete?(interaction: AutocompleteInteraction): Promise<void>;
@@ -52,7 +52,7 @@ export interface SavedChatInputCommand extends SavedApplicationCommand {
 	/**
 	 * Executes the slash command logic when invoked by a user. Handles the command execution and responds to the
 	 * interaction.
-	 * @param interaction - The chat input command interaction to process.
+	 * @param interaction The chat input command interaction to process.
 	 * @override
 	 * @see {@linkcode ChatInputCommandInteraction}
 	 */

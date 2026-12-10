@@ -1,24 +1,14 @@
+// External library imports
+import { ApplicationCommandType, bold, codeBlock, CommandInteraction, MessageFlags, Team, User } from "discord.js";
+
+// Module imports
+import { LogType, notify } from "#modules/notification";
+
 // Class & type imports
 import type { SavedApplicationCommand, SavedApplicationCommandType } from "#types";
 
 // Data imports
 import { applicationCommands } from "#variables";
-
-// External libraries imports
-import {
-	ApplicationCommandType,
-	bold,
-	codeBlock,
-	CommandInteraction,
-	MessageFlags,
-	Team,
-	underline,
-	User,
-} from "discord.js";
-
-// Module imports
-import notify from "#modules/notification";
-import { updateCooldown, validateCooldown } from "#modules/utilities";
 
 /**
  * Template for application command type handlers. Copy this file, implement the
@@ -28,7 +18,7 @@ import { updateCooldown, validateCooldown } from "#modules/utilities";
  * and error management.
  * @see {@linkcode SavedApplicationCommandType}
  */
-const applicationCommandInteraction: SavedApplicationCommandType = {
+export const applicationCommandInteraction: SavedApplicationCommandType = {
 	type: ApplicationCommandType,
 
 	async execute(interaction: CommandInteraction): Promise<void> {
@@ -46,12 +36,10 @@ const applicationCommandInteraction: SavedApplicationCommandType = {
 				flags: MessageFlags.Ephemeral,
 			});
 
-			notify(
-				`Found no file handling application command '${interaction.commandName}'`,
-				"ERROR",
-				`I couldn't find any file handling the application command ${bold(interaction.commandName)}.`,
-				5,
-			);
+			notify(`Found no file handling application command '${interaction.commandName}'`, {
+				discordMessage: `I couldn't find any file handling the application command ${bold(interaction.commandName)}.`,
+				type: LogType.ERROR,
+			});
 
 			return;
 		}
@@ -76,43 +64,21 @@ const applicationCommandInteraction: SavedApplicationCommandType = {
 			}
 		}
 
-		/**
-		 * Whether the cooldown expired or the time (in ms) a user has to wait until they can use the application
-		 * command again
-		 */
-		const cooldownValidation = await validateCooldown(applicationCommand, interaction);
-
-		if (typeof cooldownValidation === "number") {
+		await applicationCommand.execute(interaction).catch(async (error: Error) => {
 			interaction.reply({
-				content: `You need to wait ${underline(
-					cooldownValidation.toString(),
-				)} more seconds before using the command ${bold(interaction.commandName)} again. Please be patient.`,
+				content: `I'm sorry, but there was an error handling your interaction with the command ${bold(
+					interaction.commandName,
+				)}.`,
 				flags: MessageFlags.Ephemeral,
 			});
 
-			return;
-		}
-
-		await applicationCommand
-			.execute(interaction)
-			.then(() => updateCooldown("ApplicationCommand", applicationCommand, interaction))
-			.catch(async (error: Error) => {
-				interaction.reply({
-					content: `I'm sorry, but there was an error handling your interaction with the command ${bold(
-						interaction.commandName,
-					)}.`,
-					flags: MessageFlags.Ephemeral,
-				});
-
-				notify(
-					`Failed to execute application command '${interaction.commandName}':`,
-					error,
-					`I failed to execute the application command ${bold(interaction.commandName)}:\n${codeBlock(
-						error.message,
-					)}\nHave a look at the logs for more information.`,
-					4,
-				);
+			notify(`Failed to execute application command '${interaction.commandName}':`, {
+				discordMessage: `I failed to execute the application command ${bold(interaction.commandName)}:\n${codeBlock(
+					error.message,
+				)}\nHave a look at the logs for more information.`,
+				error,
 			});
+		});
 	},
 };
 

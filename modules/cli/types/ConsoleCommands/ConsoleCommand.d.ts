@@ -1,7 +1,5 @@
 // Class & type imports
 import type { NestedArray } from "#types";
-
-// Internal module imports
 import type { ConsoleCommandParameter } from "./ConsoleCommandParameter";
 
 /**
@@ -13,23 +11,23 @@ export interface ConsoleCommand {
 	 * Optional list of alternative names (aliases) for the command. These can be used interchangeably with the primary
 	 * {@linkcode name}.
 	 */
-	aliases?: string[];
+	readonly aliases?: string[];
 
 	/** A human-readable description of what the command does. This is displayed in command help and suggestions. */
-	description: string;
+	readonly description: string;
 
 	/**
 	 * The primary name of the command, used to invoke it from the terminal. Command names are case-insensitive and
 	 * should be unique.
 	 */
-	name: string;
+	readonly name: string;
 
 	/**
 	 * Defines the parameters this command accepts. Parameters are validated upon execution, and the command will fail
 	 * if invalid parameters are provided. Can be a single parameter, or a nested array (for complex parameter structures).
 	 * @see {@linkcode ConsoleCommandParameter}
 	 */
-	parameters?: ConsoleCommandParameter | NestedArray<ConsoleCommandParameter>;
+	readonly parameters?: ConsoleCommandParameter | NestedArray<ConsoleCommandParameter>;
 
 	/**
 	 * The execution function for the command. This method is called when the command is invoked from the terminal,

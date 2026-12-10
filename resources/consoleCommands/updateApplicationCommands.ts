@@ -1,14 +1,14 @@
+// External library imports
+import { ApplicationCommandType } from "discord.js";
+
+// Module imports
+import { updateApplicationCommands } from "../../modules/update";
+
 // Class & type imports
 import { ConsoleCommand } from "../../types";
 
 // Data imports
 import { applicationCommands } from "#variables";
-
-// External libraries imports
-import { ApplicationCommandType } from "discord.js";
-
-// Module imports
-import { updateApplicationCommands } from "../../modules/update";
 
 /** Console command to update application commands */
 const consoleCommand: ConsoleCommand = {

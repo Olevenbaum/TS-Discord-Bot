@@ -1,0 +1,163 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$ref": "#/definitions/UnresolvedConfiguration",
+	"definitions": {
+		"UnresolvedConfiguration": {
+			"type": "object",
+			"properties": {
+				"autocompleteErrorCooldown": {
+					"type": "number",
+					"description": "Cooldown in seconds between two autocomplete error notifications.",
+					"default": 300
+				},
+				"autoUpdate": {
+					"type": "boolean",
+					"description": "Whether commands should be updated automatically",
+					"default": true
+				},
+				"blockedUsers": {
+					"type": "boolean",
+					"description": "Whether blocked users can interact with the bot",
+					"default": true
+				},
+				"botData": {
+					"anyOf": [
+						{ "$ref": "#/definitions/BotData" },
+						{ "type": "array", "items": { "$ref": "#/definitions/BotData" } }
+					],
+					"description": "Data of a single or multiple bots that can be started"
+				},
+				"botInteraction": {
+					"type": "boolean",
+					"description": "Whether other bots can interact with this bot",
+					"default": false
+				},
+				"database": {
+					"$ref": "#/definitions/Options%3CPostgresDialect%3E",
+					"description": "Connection details to establish the connection to the database"
+				},
+				"logDate": {
+					"type": "boolean",
+					"description": "Whether console messages should be logged with a date prefix. The timestamp is always included",
+					"default": false
+				},
+				"logging": {
+					"type": "boolean",
+					"description": "Whether to save the log messages at least once a day and before the bot shuts down",
+					"default": true
+				},
+				"notifications": {
+					"anyOf": [{ "type": "boolean" }, { "$ref": "#/definitions/UnresolvedNotificationPreferences" }],
+					"description": "General or specific preferences regarding notifications. Can be a simple boolean to enable/disable notifications or a more  {@linkcode  UnresolvedNotificationPreferences complex fine-grained object }  to specify detailed preferences.",
+					"default": true
+				}
+			},
+			"required": ["botData", "database"],
+			"additionalProperties": false,
+			"description": "Represents the configuration data imported from a JSON file that specifies the bot's behavior and operational parameters. This includes settings for interactions, notifications, updates, and various bot features."
+		},
+		"BotData": {
+			"type": "object",
+			"properties": {
+				"applicationId": { "$ref": "#/definitions/Snowflake", "description": "Application ID of the bot" },
+				"name": {
+					"type": "string",
+					"description": "Name of the bot. This name is fetched after the first start up with this bot selected and can be used to start this specific bot."
+				},
+				"publicKey": { "type": "string", "description": "Public key of the bot" },
+				"token": {
+					"type": "string",
+					"description": "Verification token of the bot. Can only be shown once on the  {@link  https://discord.com/developers/applications Discord Developer Portal } . If lost, create a new one. Make sure to keep it secret and never share it with anyone!",
+					"pattern": "^[\\w-]{23,27}\\.[\\w-]{6}\\.[\\w-]{27,38}$"
+				}
+			},
+			"required": ["applicationId", "name", "publicKey", "token"],
+			"additionalProperties": false,
+			"description": "Represents the essential configuration data required for a Discord bot to function properly. This includes credentials and identifiers obtained from the  {@link  https://discord.com/developers/applications Discord Developer Portal }  that authenticate the bot with Discord's API."
+		},
+		"Snowflake": { "type": "string" },
+		"Options<PostgresDialect>": {
+			"type": "object",
+			"properties": {
+				"database": { "type": "string", "description": "Name of the database to connect to." },
+				"host": { "type": "string", "description": "Hostname or IP address of the database server." },
+				"password": { "type": "string", "description": "Password of the database user." },
+				"port": { "type": "number", "description": "Port the database server listens on." },
+				"user": { "type": "string", "description": "Name of the database user." }
+			},
+			"required": ["database", "password", "user"],
+			"additionalProperties": {
+				"description": "Any other option Sequelize supports that can be written in JSON. These are not validated by the schema."
+			},
+			"description": "Connection options of the database as written in the configuration file."
+		},
+		"UnresolvedNotificationPreferences": {
+			"type": "object",
+			"properties": {
+				"excludedTypes": {
+					"type": "array",
+					"items": { "$ref": "#/definitions/LogType" },
+					"description": "Types of notification not to deliver"
+				},
+				"disable": {
+					"type": "boolean",
+					"const": true,
+					"description": "Whether to completely disable all notifications"
+				},
+				"types": {
+					"type": "array",
+					"items": { "$ref": "#/definitions/LogType" },
+					"description": "Types of notification to deliver"
+				},
+				"forwardToChannel": {
+					"$ref": "#/definitions/Snowflake",
+					"description": "A Discord channel in the associated guild to deliver the notifications to"
+				},
+				"members": {
+					"type": "object",
+					"additionalProperties": { "$ref": "#/definitions/UnresolvedGeneralNotificationPreferences" },
+					"description": "Team members with preferences that differ from the global settings"
+				},
+				"teamRoles": {
+					"type": "object",
+					"properties": {
+						"admin": { "$ref": "#/definitions/UnresolvedGeneralNotificationPreferences" },
+						"developer": { "$ref": "#/definitions/UnresolvedGeneralNotificationPreferences" },
+						"read_only": { "$ref": "#/definitions/UnresolvedGeneralNotificationPreferences" }
+					},
+					"additionalProperties": false,
+					"description": "Team member roles with preferences that differ from the global settings"
+				}
+			},
+			"additionalProperties": false,
+			"description": "Notification preferences as represented in the configuration file."
+		},
+		"LogType": {
+			"type": "number",
+			"enum": [0, 1, 2, 3, 4],
+			"description": "The level (importance) of a log message"
+		},
+		"UnresolvedGeneralNotificationPreferences": {
+			"type": "object",
+			"properties": {
+				"excludedTypes": {
+					"type": "array",
+					"items": { "$ref": "#/definitions/LogType" },
+					"description": "Types of notification not to deliver"
+				},
+				"disable": {
+					"type": "boolean",
+					"const": true,
+					"description": "Whether to completely disable all notifications"
+				},
+				"types": {
+					"type": "array",
+					"items": { "$ref": "#/definitions/LogType" },
+					"description": "Types of notification to deliver"
+				}
+			},
+			"additionalProperties": false,
+			"description": "General notification preferences that can be set globally and individually for each recipient."
+		}
+	}
+}

@@ -1,14 +1,14 @@
-// Class & type imports
-import type { CooldownObject } from "../../others";
-
-// External libraries imports
+// External library imports
 import {
 	type MessageActionRowComponentBuilder,
 	MessageComponentInteraction,
 	type MessageComponentType,
 } from "discord.js";
 
-// Internal class & type imports
+// Module imports
+import type { CooldownConfiguration } from "#modules/interactionValidator";
+
+// Class & type imports
 import type { SavedComponent } from "./SavedComponent";
 import type { MessageComponentCreateOptions } from "./CreateOptions";
 
@@ -17,13 +17,13 @@ import type { MessageComponentCreateOptions } from "./CreateOptions";
  * to messages, such as buttons and select menus. This interface extends the base component with interaction handling.
  * @see {@linkcode SavedComponent}
  */
-interface SavedMessageComponent extends SavedComponent {
+export interface SavedMessageComponent extends SavedComponent {
 	/**
 	 * Cooldown configuration for the component to prevent spam or abuse. Can specify global cooldowns or per-user
 	 * cooldowns with custom durations.
 	 * @see {@linkcode CooldownObject}
 	 */
-	cooldown?: CooldownObject;
+	cooldown?: CooldownConfiguration;
 
 	/**
 	 * The specific type of message component. Determines the component's behavior and interaction type.

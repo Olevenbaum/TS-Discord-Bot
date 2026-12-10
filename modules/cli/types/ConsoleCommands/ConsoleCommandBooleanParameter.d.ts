@@ -1,4 +1,4 @@
-// Internal class & type imports
+// Class & type imports
 import type { ConsoleCommandBaseParameter } from "./ConsoleCommandBaseParameter";
 
 /**
@@ -8,6 +8,9 @@ import type { ConsoleCommandBaseParameter } from "./ConsoleCommandBaseParameter"
  * @see {@linkcode ConsoleCommandBaseParameter}
  */
 export interface ConsoleCommandBooleanParameter extends ConsoleCommandBaseParameter {
-	/** The data type of the parameter, fixed to `"boolean"`. Indicates that this parameter expects a boolean value. */
-	type: "boolean";
+	/**
+	 * The data type of the parameter, fixed to `"boolean"`. Indicates that this parameter expects a boolean value.
+	 * @override
+	 */
+	readonly type: "boolean";
 }

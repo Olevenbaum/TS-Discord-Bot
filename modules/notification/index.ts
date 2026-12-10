@@ -1,6 +1,5 @@
-// Default export
-export { notify as default } from "./notify";
+// Function exports
+export { notify } from "./notify";
 
-// Named exports
+// Class & type exports
 export { LogType } from "./classes";
-export type { LogLevel } from "./types";

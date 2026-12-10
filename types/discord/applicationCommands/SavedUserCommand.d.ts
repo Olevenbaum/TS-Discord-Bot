@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ApplicationCommandType, ContextMenuCommandBuilder, UserContextMenuCommandInteraction } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedApplicationCommand } from "./SavedApplicationCommand";
 
 /**
@@ -16,14 +16,14 @@ export interface SavedUserCommand extends SavedApplicationCommand {
 	 * @override
 	 * @see {@linkcode ContextMenuCommandBuilder}
 	 */
-	data: ContextMenuCommandBuilder;
+	readonly data: ContextMenuCommandBuilder;
 
 	/**
 	 * The command type, fixed to {@linkcode ApplicationCommandType.User} for user context menu commands.
 	 * @override
 	 * @see {@linkcode ApplicationCommandType.User}
 	 */
-	type: ApplicationCommandType.User;
+	readonly type: ApplicationCommandType.User;
 
 	/**
 	 * Executes the user command logic when a user selects it from the context menu. Receives the interaction with the

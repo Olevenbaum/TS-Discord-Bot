@@ -1,0 +1,16 @@
+{
+	"$schema": "./configuration.schema.json",
+	"botData": {
+		"applicationId": "",
+		"publicKey": "",
+		"token": ""
+	},
+	"database": {
+		"database": "",
+		"password": "",
+		"port": 0,
+		"user": ""
+	},
+	"logging": false,
+	"notifications": false
+}

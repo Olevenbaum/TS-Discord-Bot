@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ApplicationCommandType, MessageContextMenuCommandInteraction, ContextMenuCommandBuilder } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedApplicationCommand } from "./SavedApplicationCommand";
 
 /**
@@ -16,7 +16,7 @@ export interface SavedMessageCommand extends SavedApplicationCommand {
 	 * @override
 	 * @see {@linkcode ContextMenuCommandBuilder}
 	 */
-	data: ContextMenuCommandBuilder;
+	readonly data: ContextMenuCommandBuilder;
 
 	/**
 	 * The command type, fixed to {@linkcode ApplicationCommandType.Message} for message context menu
@@ -24,12 +24,12 @@ export interface SavedMessageCommand extends SavedApplicationCommand {
 	 * @override
 	 * @see {@linkcode ApplicationCommandType.Message}
 	 */
-	type: ApplicationCommandType.Message;
+	readonly type: ApplicationCommandType.Message;
 
 	/**
 	 * Executes the message command logic when a user selects it from the context menu. Receives the interaction with
 	 * the target message and handles the response.
-	 * @param interaction - The message context menu command interaction to process.
+	 * @param interaction The message context menu command interaction to process.
 	 * @override
 	 * @see {@linkcode MessageContextMenuCommandInteraction}
 	 */

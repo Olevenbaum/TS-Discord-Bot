@@ -1,8 +1,8 @@
-// Class & type imports
-import { ConsoleCommand } from "../../types";
-
 // Module imports
 import updateFiles from "../../modules/update";
+
+// Class & type imports
+import { ConsoleCommand } from "../../types";
 
 /** Console command to update the configuration data */
 const consoleCommand: ConsoleCommand = {

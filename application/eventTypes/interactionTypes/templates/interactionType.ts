@@ -1,8 +1,8 @@
+// External library imports
+import { type Interaction, InteractionType } from "discord.js";
+
 // Class & type imports
 import type { SavedInteractionType } from "#types";
-
-// External libraries imports
-import { Interaction, InteractionType } from "discord.js";
 
 /**
  * Template for interaction type handlers. Copy this file, implement the {@linkcode SavedInteractionType.execute} method
@@ -11,7 +11,7 @@ import { Interaction, InteractionType } from "discord.js";
  * neccessary and managing error handling including feedback to the user.
  * @see {@linkcode SavedInteractionType}
  */
-const interactionType: SavedInteractionType = {
+export const interactionType: SavedInteractionType = {
 	type: InteractionType,
 
 	async execute(interaction: Interaction) {},

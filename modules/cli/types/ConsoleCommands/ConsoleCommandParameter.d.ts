@@ -1,4 +1,4 @@
-// Internal module imports
+// Class & type imports
 import type { ConsoleCommandArrayParameter } from "./ConsoleCommandArrayParameter";
 import type { ConsoleCommandBooleanParameter } from "./ConsoleCommandBooleanParameter";
 import type { ConsoleCommandNumberParameter } from "./ConsoleCommandNumberParameter";

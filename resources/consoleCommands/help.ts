@@ -1,11 +1,11 @@
+// Module imports
+import notify from "../../modules/notification";
+
 // Class & type imports
 import { ConsoleCommand } from "../../types";
 
 // Data imports
 import { cli } from "#application";
-
-// Module imports
-import notify from "../../modules/notification";
 
 /** Template for console command */
 const consoleCommand: ConsoleCommand = {

@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ComponentType, MentionableSelectMenuBuilder, MentionableSelectMenuInteraction } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedMessageComponent } from "./SavedMessageComponent";
 import type { MentionableSelectMenuComponentCreateOptions } from "./CreateOptions";
 
@@ -10,7 +10,7 @@ import type { MentionableSelectMenuComponentCreateOptions } from "./CreateOption
  * users to select users, roles, or both that can be mentioned, facilitating targeted interactions.
  * @see {@linkcode SavedMessageComponent}
  */
-interface SavedMentionableSelectMenuComponent extends SavedMessageComponent {
+export interface SavedMentionableSelectMenuComponent extends SavedMessageComponent {
 	/**
 	 * The component type, fixed to {@linkcode ComponentType.MentionableSelect} for mentionable select menus.
 	 * @see {@linkcode ComponentType.MentionableSelect}

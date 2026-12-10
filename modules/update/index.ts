@@ -1,11 +1,11 @@
-// Default export
-export { updateFiles as default } from "./fileUpdate";
+// Function exports
+export { updateApplicationCommandTypes } from "./updateApplicationCommandTypes";
+export { updateApplicationCommands } from "./updateApplicationCommands";
+export { updateEvents } from "./updateEvents";
+export { updateAll } from "./updateAll";
+export { updateInteractionTypes } from "./updateInteractionTypes";
+export { updateComponentTypes } from "./updateComponentTypes";
+export { updateModals } from "./updateModals";
 
-// Named exports
-export { updateApplicationCommandTypes } from "./applicationCommandTypeUpdate";
-export { updateApplicationCommands } from "./applicationCommandUpdate";
-export { updateEventTypes } from "./eventTypeUpdate";
-export { updateFiles } from "./fileUpdate";
-export { updateInteractionTypes } from "./interactionTypeUpdate";
-export { updateComponentTypes } from "./componentTypeUpdate";
-export { updateModals } from "./modalUpdate";
+// Class & type exports
+export type { FileInclude } from "./types";

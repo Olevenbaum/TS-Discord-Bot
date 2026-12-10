@@ -1,5 +1,6 @@
 // Generic class & type exports
 export type { SavedComponent } from "./SavedComponent";
+export type { SavedComponentType } from "./SavedComponentType";
 export type { SavedMessageComponentType } from "./SavedMessageComponentType";
 export type { SavedMessageComponent } from "./SavedMessageComponent";
 export type { SavedModalComponent } from "./SavedModalComponent";

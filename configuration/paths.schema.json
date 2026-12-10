@@ -1,0 +1,115 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$ref": "#/definitions/UnresolvedPaths",
+	"definitions": {
+		"UnresolvedPaths": {
+			"type": "object",
+			"properties": {
+				"applicationCommandTypes": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories containing application command type definitions.",
+					"default": "./application/eventTypes/interactionTypes/applicationCommandTypes"
+				},
+				"chatInputCommands": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories containing chat input (slash) command definitions.",
+					"default": "./resources/applicationCommands/chatInputCommands"
+				},
+				"components": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories containing message component definitions.",
+					"default": "./resources/components"
+				},
+				"consoleCommands": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories containing console command definitions.",
+					"default": "./resources/consoleCommands"
+				},
+				"databaseModels": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories containing database model definitions.",
+					"default": "./resources/database"
+				},
+				"eventTypes": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories containing event type definitions.",
+					"default": "./application/eventTypes"
+				},
+				"interactionTypes": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories containing interaction type definitions.",
+					"default": "./application/eventTypes/interactionTypes"
+				},
+				"log": {
+					"$ref": "#/definitions/Path",
+					"description": "Path of the directory log files are stored in.",
+					"default": "./logs"
+				},
+				"messageCommands": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories containing message context menu command definitions.",
+					"default": "./resources/applicationCommands/messageCommands"
+				},
+				"componentTypes": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories containing message component type definitions.",
+					"default": "./application/eventTypes/interactionTypes/componentTypes"
+				},
+				"modals": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories containing modal dialog definitions.",
+					"default": "./resources/modals"
+				},
+				"userCommands": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories containing user context menu command definitions.",
+					"default": "./resources/applicationCommands/userCommands"
+				},
+				"windows": {
+					"anyOf": [
+						{ "$ref": "#/definitions/Path" },
+						{ "type": "array", "items": { "$ref": "#/definitions/Path" } }
+					],
+					"description": "Path(s) of the directory/directories or directories containing CLI windows.",
+					"default": "./resources/windows"
+				}
+			},
+			"additionalProperties": false,
+			"description": "Represents the file and directory paths used throughout the project for loading various bot components and resources. These paths define the project structure and where different types of files are located."
+		},
+		"Path": { "type": "string" }
+	}
+}

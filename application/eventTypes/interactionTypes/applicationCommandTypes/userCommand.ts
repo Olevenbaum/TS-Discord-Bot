@@ -1,10 +1,4 @@
-// Class & type imports
-import type { SavedApplicationCommandType, SavedUserCommand } from "#types";
-
-// Data imports
-import { applicationCommands } from "#variables";
-
-// External libraries imports
+// External library imports
 import {
 	ApplicationCommandType,
 	bold,
@@ -12,13 +6,17 @@ import {
 	MessageFlags,
 	Team,
 	User,
-	underline,
 	UserContextMenuCommandInteraction,
 } from "discord.js";
 
 // Module imports
-import notify from "#modules/notification";
-import { updateCooldown, validateCooldown } from "#modules/utilities";
+import { notify, LogType } from "#modules/notification";
+
+// Class & type imports
+import type { SavedApplicationCommandType, SavedUserCommand } from "#types";
+
+// Data imports
+import { applicationCommands } from "#variables";
 
 /**
  * Application command type handler for user context menu commands. Manages command execution for user-based
@@ -26,7 +24,7 @@ import { updateCooldown, validateCooldown } from "#modules/utilities";
  * manages error handling for command execution failures.
  * @see {@linkcode SavedApplicationCommandType}
  */
-const userCommandInteraction: SavedApplicationCommandType = {
+export const userCommandInteraction: SavedApplicationCommandType = {
 	type: ApplicationCommandType.User,
 
 	async execute(interaction: UserContextMenuCommandInteraction): Promise<void> {
@@ -35,8 +33,7 @@ const userCommandInteraction: SavedApplicationCommandType = {
 		 * @see {@linkcode SavedUserCommand}
 		 */
 		const userCommand = applicationCommands[this.type]?.get(interaction.commandName) as
-			| SavedUserCommand
-			| undefined;
+			SavedUserCommand | undefined;
 
 		if (!userCommand) {
 			interaction.reply({
@@ -46,12 +43,10 @@ const userCommandInteraction: SavedApplicationCommandType = {
 				flags: MessageFlags.Ephemeral,
 			});
 
-			notify(
-				`Found no file handling user command '${interaction.commandName}'`,
-				"ERROR",
-				`I couldn't find any file handling the user command ${bold(interaction.commandName)}.`,
-				5,
-			);
+			notify(`Found no file handling user command '${interaction.commandName}'`, {
+				type: LogType.ERROR,
+				discordMessage: `I couldn't find any file handling the user command ${bold(interaction.commandName)}.`,
+			});
 
 			return;
 		}
@@ -76,43 +71,21 @@ const userCommandInteraction: SavedApplicationCommandType = {
 			}
 		}
 
-		/**
-		 * Whether cooldown expired or the time (in seconds) a user has to wait till they can use the user command
-		 * again
-		 */
-		const cooldownValidation = await validateCooldown(userCommand, interaction);
-
-		if (typeof cooldownValidation === "number") {
+		await userCommand.execute(interaction).catch(async (error: Error) => {
 			interaction.reply({
-				content: `You need to wait ${underline(
-					cooldownValidation.toString(),
-				)} more seconds before using the command ${bold(interaction.commandName)} again. Please be patient.`,
+				content: `I'm sorry, but there was an error handling your interaction with the command ${bold(
+					interaction.commandName,
+				)}.`,
 				flags: MessageFlags.Ephemeral,
 			});
 
-			return;
-		}
-
-		await userCommand
-			.execute(interaction)
-			.then(() => updateCooldown("ApplicationCommand", userCommand, interaction))
-			.catch(async (error: Error) => {
-				interaction.reply({
-					content: `I'm sorry, but there was an error handling your interaction with the command ${bold(
-						interaction.commandName,
-					)}.`,
-					flags: MessageFlags.Ephemeral,
-				});
-
-				notify(
-					`Failed to execute user command '${interaction.commandName}':`,
-					error,
-					`I failed to execute the user command ${bold(interaction.commandName)}:\n${codeBlock(
-						error.message,
-					)}\nHave a look at the logs for more information.`,
-					4,
-				);
+			notify(`Failed to execute user command '${interaction.commandName}':`, {
+				discordMessage: `I failed to execute the user command ${bold(interaction.commandName)}:\n${codeBlock(
+					error.message,
+				)}\nHave a look at the logs for more information.`,
+				error,
 			});
+		});
 	},
 };
 

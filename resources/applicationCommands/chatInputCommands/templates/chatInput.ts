@@ -1,7 +1,4 @@
-// Class & type imports
-import { SavedChatInputCommand } from "../../../../types";
-
-// External libraries imports
+// External library imports
 import {
 	ApplicationCommandType,
 	AutocompleteInteraction,
@@ -9,8 +6,11 @@ import {
 	SlashCommandBuilder,
 } from "discord.js";
 
+// Class & type imports
+import type { SavedChatInputCommand } from "#types";
+
 /** Template for chat input command */
-const chatInputCommand: SavedChatInputCommand = {
+export const chatInputCommand: SavedChatInputCommand = {
 	data: new SlashCommandBuilder(),
 
 	type: ApplicationCommandType.ChatInput,

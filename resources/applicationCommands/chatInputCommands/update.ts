@@ -1,31 +1,29 @@
-// Class & type imports
-import { SavedApplicationCommand, SavedChatInputCommand } from "../../../types";
-
-// Data imports
-import { applicationCommands, applicationCommandTypes, configuration, interactionTypes } from "#variables";
-
-// External libraries imports
+// External library imports
 import {
 	ApplicationCommandType,
 	ApplicationIntegrationType,
 	bold,
 	chatInputApplicationCommandMention,
-	ClientEvents,
+	type ClientEvents,
 	InteractionType,
 	SlashCommandBuilder,
 } from "discord.js";
 
 // Module imports
-import { FileInclude, updateFiles } from "../../../modules/update";
+import { type FileInclude, updateAll } from "#modules/update";
+
+// Class & type imports
+import type { SavedApplicationCommand, SavedChatInputCommand } from "#types";
+
+// Data imports
+import { applicationCommands, applicationCommandTypes, interactionTypes } from "#variables";
+import { MAXIMAL_AUTOCOMPLETE_RESULTS } from "#constants";
 
 /** Chat input command to update files of the bot */
-const chatInputCommand: SavedChatInputCommand = {
+export const chatInputCommand: SavedChatInputCommand = {
 	owner: true,
 
 	data: new SlashCommandBuilder()
-		.addSubcommand((subcommand) =>
-			subcommand.setDescription("Updates the blocked users of the bot").setName("blocked_users"),
-		)
 		.addSubcommand((subcommand) =>
 			subcommand
 				.addBooleanOption((option) =>
@@ -57,9 +55,6 @@ const chatInputCommand: SavedChatInputCommand = {
 				)
 				.setDescription("Updates the application commands of the bot")
 				.setName("commands"),
-		)
-		.addSubcommand((subcommand) =>
-			subcommand.setDescription("Updates the configuration of the bot").setName("configuration"),
 		)
 		.addSubcommand((subcommand) =>
 			subcommand
@@ -176,7 +171,7 @@ const chatInputCommand: SavedChatInputCommand = {
 				break;
 		}
 
-		interaction.respond(results.splice(0, configuration.discord.maximalAutocompleteResults));
+		interaction.respond(results.splice(0, MAXIMAL_AUTOCOMPLETE_RESULTS));
 	},
 
 	async execute(interaction) {
@@ -188,12 +183,6 @@ const chatInputCommand: SavedChatInputCommand = {
 
 		// Respond based on subcommand
 		switch (interaction.options.getSubcommand().toUpperCase()) {
-			case "BLOCKED_USERS":
-				await interaction.reply("Updating blocked users... ");
-
-				include.blockedUsers = true;
-
-				break;
 			case "COMMANDS":
 				/** Name and type of the application command to update */
 				const [commandName, type] = interaction.options.getString("command_name")?.split(":") ?? [
@@ -206,14 +195,12 @@ const chatInputCommand: SavedChatInputCommand = {
 						commandName && type
 							? ` ${chatInputApplicationCommandMention(
 									commandName,
-									(
-										await interaction.client.application.commands.fetch()
-									).find(
+									(await interaction.client.application.commands.fetch()).find(
 										(applicationCommand) =>
 											applicationCommand.name === commandName &&
 											applicationCommand.type === parseInt(type),
 									)!.id,
-							  )}`
+								)}`
 							: "s"
 					}... `,
 				);
@@ -241,13 +228,6 @@ const chatInputCommand: SavedChatInputCommand = {
 							: "s"
 					}...`,
 				);
-
-				break;
-
-			case "CONFIGURATION":
-				await interaction.reply("Updating configuration... ");
-
-				include.configuration = true;
 
 				break;
 
@@ -299,7 +279,7 @@ const chatInputCommand: SavedChatInputCommand = {
 				return;
 		}
 
-		await updateFiles(include);
+		await updateAll(include);
 
 		interaction.editReply("Update finished");
 	},

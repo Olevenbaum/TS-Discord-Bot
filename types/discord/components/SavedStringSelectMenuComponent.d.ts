@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ComponentType, StringSelectMenuBuilder, StringSelectMenuInteraction } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedMessageComponent } from "./SavedMessageComponent";
 import type { StringSelectMenuComponentCreateOptions } from "./CreateOptions";
 
@@ -10,7 +10,7 @@ import type { StringSelectMenuComponentCreateOptions } from "./CreateOptions";
  * predefined text options for user selection, allowing structured choice inputs.
  * @see {@linkcode SavedMessageComponent}
  */
-interface SavedStringSelectMenuComponent extends SavedMessageComponent {
+export interface SavedStringSelectMenuComponent extends SavedMessageComponent {
 	/**
 	 * Array of string options to display in the select menu. These represent the available choices users can select
 	 * from when interacting with the component.

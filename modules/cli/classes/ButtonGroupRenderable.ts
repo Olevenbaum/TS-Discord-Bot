@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { BoxRenderable, KeyEvent, MouseEvent, type RenderContext } from "@opentui/core";
 
-// Internal module imports
+// Class & type imports
 import { ButtonRenderable } from "./ButtonRenderable";
 import type { ButtonGroupOptions } from "../types/ButtonGroupOptions";
 
@@ -58,12 +58,12 @@ export class ButtonGroupRenderable extends BoxRenderable {
 		return super.add(button, index);
 	}
 
-	public override remove(id: string) {
+	public override remove(child: ButtonRenderable) {
 		this.buttons.splice(
-			this.buttons.findIndex((button) => button.id === id),
+			this.buttons.findIndex((button) => button.id === child.id),
 			1,
 		);
 
-		super.remove(id);
+		super.remove(child);
 	}
 }

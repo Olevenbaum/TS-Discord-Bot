@@ -1,4 +1,4 @@
-// External libraries imports
+// External library imports
 import { MessageComponentInteraction, type MessageComponentType } from "discord.js";
 
 /**
@@ -6,7 +6,7 @@ import { MessageComponentInteraction, type MessageComponentType } from "discord.
  * provide generic processing for all components of a particular type before delegating to specific component handlers.
  * @see {@linkcode SavedMessageComponent}
  */
-interface SavedMessageComponentType {
+export interface SavedMessageComponentType {
 	/**
 	 * The message component type this handler processes. Determines which category of components this handler will
 	 * intercept.

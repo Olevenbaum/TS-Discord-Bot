@@ -1,4 +1,4 @@
-// External libraries imports
+// External library imports
 import { BoxRenderable, TextRenderable } from "@opentui/core";
 
 // Module imports

@@ -1,6 +1,3 @@
-export * from "./console";
-export * from "./discord";
-export * from "./utilities";
-
-export * from "./others";
-export * from "./configuration";
+// Type exports
+export type * from "./discord";
+export type * from "./utilities";

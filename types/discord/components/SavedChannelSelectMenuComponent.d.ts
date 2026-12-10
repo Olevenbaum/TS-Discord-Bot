@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ChannelSelectMenuBuilder, ChannelSelectMenuInteraction, ComponentType } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedMessageComponent } from "./SavedMessageComponent";
 import type { ChannelSelectMenuComponentCreateOptions } from "./CreateOptions";
 
@@ -10,7 +10,7 @@ import type { ChannelSelectMenuComponentCreateOptions } from "./CreateOptions";
  * choose from available channels in a guild, facilitating channel-specific interactions.
  * @see {@linkcode SavedMessageComponent}
  */
-interface SavedChannelSelectMenuComponent extends SavedMessageComponent {
+export interface SavedChannelSelectMenuComponent extends SavedMessageComponent {
 	/**
 	 * The component type, fixed to {@linkcode ComponentType.ChannelSelect} for channel select menus.
 	 * @see {@linkcode ComponentType.ChannelSelect}

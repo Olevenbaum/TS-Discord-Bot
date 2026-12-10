@@ -1,16 +1,16 @@
-// Internal class & type imports
+// External library imports
+import { ComponentType, RoleSelectMenuBuilder, RoleSelectMenuInteraction } from "discord.js";
+
+// Class & type imports
 import type { SavedMessageComponent } from "./SavedMessageComponent";
 import type { RoleSelectMenuComponentCreateOptions } from "./CreateOptions";
-
-// External libraries imports
-import { ComponentType, RoleSelectMenuBuilder, RoleSelectMenuInteraction } from "discord.js";
 
 /**
  * Represents a Discord role select menu component loaded from a local file. Role select menus allow users to choose
  * from available roles in a guild, enabling role-based interactions and selections.
  * @see {@linkcode SavedMessageComponent}
  */
-interface SavedRoleSelectMenuComponent extends SavedMessageComponent {
+export interface SavedRoleSelectMenuComponent extends SavedMessageComponent {
 	/**
 	 * The component type, fixed to {@linkcode ComponentType.RoleSelect} for role select menus.
 	 * @see {@linkcode ComponentType.RoleSelect}

@@ -1,5 +1,5 @@
-// External libraries imports
-import { Events, InteractionType, type MessageComponentType, ApplicationCommandType } from "discord.js";
+// External library imports
+import { type ClientEvents, InteractionType, type MessageComponentType, ApplicationCommandType } from "discord.js";
 
 /** Files of types of components that should be updated */
 export interface FileInclude {
@@ -13,28 +13,22 @@ export interface FileInclude {
 	 * Whether to update application command types or list of application command types to update
 	 * @see {@link ApplicationCommandType}
 	 */
-	applicationCommandTypes?: boolean | (keyof typeof ApplicationCommandType)[];
-
-	/** Whether to update blocked users */
-	blockedUsers?: boolean;
+	applicationCommandTypes?: boolean | ApplicationCommandType[] | (keyof typeof ApplicationCommandType)[];
 
 	/** Whether to update (message) components or list of (message) components to update */
 	components?: boolean | string[];
-
-	/** Whether to update configuration data */
-	configuration?: boolean;
 
 	/**
 	 * Whether to update event types or list of event types to update
 	 * @see {@link ClientEvents}
 	 */
-	eventTypes?: boolean | Events[];
+	eventTypes?: boolean | (keyof ClientEvents)[];
 
 	/**
 	 * Whether to update interaction types or list of interaction types to update
 	 * @see {@link InteractionType}
 	 */
-	interactionTypes?: boolean | (keyof typeof InteractionType)[];
+	interactionTypes?: boolean | InteractionType[] | (keyof typeof InteractionType)[];
 
 	/**
 	 * Whether to update message component types or list of message component types to update

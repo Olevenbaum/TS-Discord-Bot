@@ -1,4 +1,4 @@
-// Internal module imports
+// Class & type imports
 import type { ConsoleCommandBaseParameter } from "./ConsoleCommandBaseParameter";
 
 /**
@@ -13,18 +13,19 @@ export interface ConsoleCommandArrayParameter extends ConsoleCommandBaseParamete
 	 * these options. Can be a static array or a function that returns the options dynamically. Useful for parameters
 	 * requiring multiple choices from a fixed set.
 	 */
-	options?: string[] | (() => string[]);
+	readonly options?: string[] | (() => string[]);
 
 	/**
 	 * Optional regular expression pattern that each array element must match. If provided, all elements are validated
 	 * against this pattern during command execution. Useful for arrays requiring specific element formats.
 	 * @see {@linkcode RegExp}
 	 */
-	pattern?: RegExp;
+	readonly pattern?: RegExp;
 
 	/**
 	 * The data type of the parameter, fixed to `"object"`. Indicates that this parameter expects an array (object)
 	 * value.
+	 * @override
 	 */
-	type: "object";
+	readonly type: "object";
 }

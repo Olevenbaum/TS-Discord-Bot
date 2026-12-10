@@ -1,4 +1,4 @@
-// External libraries imports
+// External library imports
 import { ApplicationCommandType, CommandInteraction } from "discord.js";
 
 /**
@@ -11,12 +11,12 @@ export interface SavedApplicationCommandType {
 	 * intercept.
 	 * @see {@linkcode ApplicationCommandType}
 	 */
-	type: ApplicationCommandType;
+	readonly type: ApplicationCommandType;
 
 	/**
 	 * Executes type-specific logic for application command interactions. This may include logging, permission checks,
 	 * or preprocessing before passing to individual command handlers.
-	 * @param interaction - The command interaction to process.
+	 * @param interaction The command interaction to process.
 	 * @see {@linkcode CommandInteraction}
 	 */
 	execute(interaction: CommandInteraction): Promise<void>;

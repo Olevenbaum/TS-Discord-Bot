@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ComponentType, UserSelectMenuBuilder, UserSelectMenuInteraction } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedMessageComponent } from "./SavedMessageComponent";
 import type { UserSelectMenuComponentCreateOptions } from "./CreateOptions";
 
@@ -10,7 +10,7 @@ import type { UserSelectMenuComponentCreateOptions } from "./CreateOptions";
  * users from the current context, enabling user-targeted interactions.
  * @see {@linkcode SavedMessageComponent}
  */
-interface SavedUserSelectMenuComponent extends SavedMessageComponent {
+export interface SavedUserSelectMenuComponent extends SavedMessageComponent {
 	/**
 	 * The component type, fixed to {@linkcode ComponentType.UserSelect} for user select menus.
 	 * @see {@linkcode ComponentType.UserSelect}

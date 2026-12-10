@@ -1,2 +1,2 @@
-// Named exports
+// Class exports
 export { LogType } from "./LogType";

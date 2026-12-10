@@ -1,6 +1,3 @@
-// Default export
-export { ConsoleHandler as default } from "./classes";
-
-// Named exports
+// Class & type exports
 export { ButtonRenderable, CLIView, ConsoleHandler } from "./classes";
 export type { BlankWindow, ConsoleCommand } from "./types";

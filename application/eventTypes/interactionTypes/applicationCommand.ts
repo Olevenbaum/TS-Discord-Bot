@@ -1,25 +1,25 @@
+// External library imports
+import { ApplicationCommandType, bold, codeBlock, CommandInteraction, InteractionType, MessageFlags } from "discord.js";
+
+// Module imports
+import { notify, LogType } from "#modules/notification";
+
 // Class & type imports
 import type { SavedApplicationCommandType, SavedInteractionType } from "#types";
 
 // Data imports
 import { applicationCommandTypes } from "#variables";
 
-// External libraries imports
-import { ApplicationCommandType, bold, codeBlock, CommandInteraction, InteractionType, MessageFlags } from "discord.js";
-
-// Module imports
-import notify from "#modules/notification";
-
 /**
  * Interaction type handler for application commands. Routes interactions to the appropriate application command type
  * handler based on command type. Provides user feedback for unhandled command types and manages error handling for
  * command execution failures.
- * 
+ *
  * More information on application commands can be found on the
  * {@link https://discord.com/developers/docs/interactions/application-commands | Discord Developer Portal}
  * @see {@linkcode SavedInteractionType}
  */
-const interactionType: SavedInteractionType = {
+export const interactionType: SavedInteractionType = {
 	type: InteractionType.ApplicationCommand,
 
 	async execute(interaction: CommandInteraction) {
@@ -39,11 +39,12 @@ const interactionType: SavedInteractionType = {
 
 			notify(
 				`Found no file handling application command type '${ApplicationCommandType[interaction.commandType]}'`,
-				"ERROR",
-				`I couldn't find any file handling the application command type ${bold(
-					ApplicationCommandType[interaction.commandType],
-				)}.`,
-				5,
+				{
+					discordMessage: `I couldn't find any file handling the application command type ${bold(
+						ApplicationCommandType[interaction.commandType],
+					)}.`,
+					type: LogType.ERROR,
+				},
 			);
 
 			return;
@@ -57,14 +58,12 @@ const interactionType: SavedInteractionType = {
 				flags: MessageFlags.Ephemeral,
 			});
 
-			notify(
-				`Failed to execute application command type '${ApplicationCommandType[interaction.commandType]}':`,
-				error,
-				`I failed to execute the application command type ${bold(
+			notify(`Failed to execute application command type '${ApplicationCommandType[interaction.commandType]}':`, {
+				discordMessage: `I failed to execute the application command type ${bold(
 					ApplicationCommandType[interaction.commandType],
 				)}:\n${codeBlock(error.message)}\nHave a look at the logs for more information.`,
-				4,
-			);
+				error,
+			});
 		});
 	},
 };

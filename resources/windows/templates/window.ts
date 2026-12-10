@@ -1,11 +1,11 @@
-// Data imports
-import { cli } from "#application";
-
-// External libraries imports
+// External library imports
 import {} from "@opentui/core";
 
 // Module imports
 import { type BlankWindow, CLIView } from "#modules/cli";
+
+// Data imports
+import { cli } from "#application";
 
 /**
  * A window of the CLI responsible for showing the content for {@linkcode CLIView}.

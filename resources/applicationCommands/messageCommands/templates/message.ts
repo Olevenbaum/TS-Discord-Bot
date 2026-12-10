@@ -1,11 +1,11 @@
-// Class & type imports
-import { SavedMessageCommand } from "../../../../types";
-
-// External libraries imports
+// External library imports
 import { ApplicationCommandType, ContextMenuCommandBuilder, MessageContextMenuCommandInteraction } from "discord.js";
 
+// Class & type imports
+import type { SavedMessageCommand } from "#types";
+
 /** Template for message command */
-const messageCommand: SavedMessageCommand = {
+export const messageCommand: SavedMessageCommand = {
 	data: new ContextMenuCommandBuilder(),
 
 	type: ApplicationCommandType.Message,

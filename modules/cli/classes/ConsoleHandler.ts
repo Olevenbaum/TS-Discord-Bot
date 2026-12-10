@@ -1,10 +1,8 @@
-// Class & type imports
-import type { If } from "#types";
+// Development environment imports
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
+import type { Path } from "typescript/unstable/ast";
 
-// Data imports
-import { configuration } from "#variables";
-
-// External libraries imports
+// External library imports
 import {
 	blue,
 	BoxRenderable,
@@ -13,26 +11,28 @@ import {
 	createCliRenderer,
 	green,
 	red,
-	SelectOption,
+	type SelectOption,
 	SelectRenderable,
 	StyledText,
 	white,
 	yellow,
 } from "@opentui/core";
 import { Collection } from "discord.js";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
-import type { Path } from "typescript";
-
-// Internal module imports
-import { ButtonGroupRenderable } from "./ButtonGroupRenderable";
-import { ButtonRenderable } from "./ButtonRenderable";
-import { CLIView } from "./CLIView";
-import type { BlankWindow, ConsoleCommand, LogEntry, Tag, Window } from "../types";
 
 // Module imports
 import { readFiles, relativePath } from "#modules/fileReader";
 import { LogType } from "#modules/notification";
 import getTime from "#modules/time";
+
+// Class & type imports
+import type { If } from "#types";
+import { ButtonGroupRenderable } from "./ButtonGroupRenderable";
+import { ButtonRenderable } from "./ButtonRenderable";
+import { CLIView } from "./CLIView";
+import type { BlankWindow, ConsoleCommand, LogEntry, Tag, Window } from "../types";
+
+// Data imports
+import { configuration } from "#variables";
 
 /**
  * A lightweight CLI handler with a ready-state contract similar to Discord.js. Once every internal UI property is
@@ -156,9 +156,9 @@ export class ConsoleHandler<Ready extends boolean = boolean> {
 
 			this.content = new BoxRenderable(this._renderer, {
 				border: true,
+				bottomTitleAlignment: "center",
 				borderStyle: "rounded",
 				flexGrow: 1,
-				titleAlignment: "center",
 			});
 
 			this.contextMenu = new ButtonGroupRenderable(this._renderer, {
@@ -258,7 +258,7 @@ export class ConsoleHandler<Ready extends boolean = boolean> {
 	protected log(type: LogType, tags: Tag[], ...messages: any[]): void;
 
 	protected log(type: LogType, ...messages: any[]): void {
-		if (configuration.bot.saveLogs !== false) {
+		if (configuration.logging) {
 			this.triggerSave();
 		}
 
@@ -339,11 +339,11 @@ export class ConsoleHandler<Ready extends boolean = boolean> {
 
 			this.content!.title = `[ ${nextWindow.title} ]`;
 
-			this.content!.remove(this.windows.get(this.view)!.content.id);
+			this.content!.remove(this.windows.get(this.view)!.content);
 			this.content!.add(nextWindow.content);
 
 			this.contextMenu!.getChildren().forEach((button) => {
-				this.contextMenu!.remove(button.id);
+				this.contextMenu!.remove(button);
 			});
 			nextWindow.menuOptions.forEach((button) => {
 				this.contextMenu!.add(button);
@@ -470,7 +470,7 @@ export class ConsoleHandler<Ready extends boolean = boolean> {
 	 */
 	public saveLogs(path?: Path): void {
 		/** Relative path to the directory to save the logs in */
-		const logDirectory = relativePath(path ?? configuration.paths.logPath);
+		const logDirectory = relativePath(path ?? configuration.paths.log);
 
 		if (!existsSync(logDirectory)) {
 			mkdirSync(logDirectory, { recursive: true });
@@ -478,7 +478,7 @@ export class ConsoleHandler<Ready extends boolean = boolean> {
 
 		/** Path to the log file */
 		const logPath = relativePath(
-			`${path ?? configuration.paths.logPath}/${getTime(undefined, true)
+			`${path ?? configuration.paths.log}/${getTime(undefined, true)
 				.replaceAll("/", "-")
 				.split("")
 				.join("")}.log` as Path,
@@ -486,7 +486,7 @@ export class ConsoleHandler<Ready extends boolean = boolean> {
 
 		/** Path to the `JSON` log file */
 		const jsonLogPath = relativePath(
-			`${path ?? configuration.paths.logPath}/${getTime(undefined, true)
+			`${path ?? configuration.paths.log}/${getTime(undefined, true)
 				.replaceAll("/", "-")
 				.split("")
 				.join("")}.json` as Path,
@@ -635,7 +635,7 @@ export class ConsoleHandler<Ready extends boolean = boolean> {
 
 	/** Updates all console commands that can be used. Every call after the first overwrite any old console commands. */
 	public async updateCommands(): Promise<void> {
-		(await readFiles<ConsoleCommand>(configuration.paths.consoleCommandsPath)).forEach((command) =>
+		(await readFiles<ConsoleCommand>(configuration.paths.consoleCommands)).forEach((command) =>
 			this._commands.set(command.name, command),
 		);
 
@@ -646,7 +646,7 @@ export class ConsoleHandler<Ready extends boolean = boolean> {
 	public async updateWindows(): Promise<void> {
 		if (this.ready) {
 			readFiles<BlankWindow>(configuration.paths.windows).then((windows) => {
-				this.content?.remove(this.windows.get(this.view)!.content.id);
+				this.content?.remove(this.windows.get(this.view)!.content);
 
 				windows.forEach((window) => {
 					const [content, focusTarget] = window.createWindow(this as ConsoleHandler<true>);
@@ -660,7 +660,7 @@ export class ConsoleHandler<Ready extends boolean = boolean> {
 				});
 				this.windows.sort((_, __, firstWindow, secondWindow) => firstWindow - secondWindow);
 
-				this.content?.add(this.windows.get(this.view)!.content.id);
+				this.content?.add(this.windows.get(this.view)!.content);
 			});
 		}
 	}

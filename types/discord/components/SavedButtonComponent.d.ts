@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ButtonBuilder, ButtonInteraction, ComponentType } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedMessageComponent } from "./SavedMessageComponent";
 import type { ButtonComponentCreateOptions } from "./CreateOptions";
 
@@ -10,7 +10,7 @@ import type { ButtonComponentCreateOptions } from "./CreateOptions";
  * interactions or link to URLs, providing interactive UI elements in messages.
  * @see {@linkcode SavedMessageComponent}
  */
-interface SavedButtonComponent extends SavedMessageComponent {
+export interface SavedButtonComponent extends SavedMessageComponent {
 	/**
 	 * The component type, fixed to {@linkcode ComponentType.Button} for button components.
 	 * @see {@linkcode ComponentType.Button}

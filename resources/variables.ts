@@ -1,7 +1,12 @@
+// External library imports
+import { ApplicationCommandType, Collection, ComponentType, InteractionType } from "discord.js";
+
+// Module imports
+import { loadConfiguration } from "#modules/configuration";
+import { relativePath } from "#modules/fileReader";
+
 // Class & type imports
-import {
-	Configuration,
-	Cooldowns,
+import type {
 	SavedActionRow,
 	SavedApplicationCommand,
 	SavedApplicationCommandType,
@@ -20,160 +25,149 @@ import {
 	SavedTextInputComponent,
 	SavedUserCommand,
 	SavedUserSelectMenuComponent,
-} from "../types";
+} from "#types";
 
 // Data imports
-import botConfiguration from "../configuration/configuration.json";
-import databaseConfiguration from "../configuration/database.json";
-import discordConfiguration from "../configuration/discord.json";
-import paths from "../configuration/paths.json";
-
-// External libraries imports
-import { ApplicationCommandType, Collection, ComponentType, InteractionType, Snowflake } from "discord.js";
+import { configurationPaths } from "#modules/configuration";
 
 /**
- * Collection of locally saved application commands
- * @see {@link ApplicationCommandType} | {@link Collection} | {@link SavedApplicationCommand}
+ * {@linkcode Collection} of locally saved application commands
+ * @see {@linkcode ApplicationCommandType}
+ * @see {@linkcode Collection}
+ * @see {@linkcode SavedApplicationCommand}
  */
 export const applicationCommands: Partial<Record<ApplicationCommandType, Collection<string, SavedApplicationCommand>>> =
 	{
 		/**
-		 * Chat input application commands
-		 * @see {@link Collection} | {@link SavedChatInputCommand}
+		 * Locally saved chat input application commands
+		 * @see {@linkcode Collection}
+		 * @see {@linkcode SavedChatInputCommand}
 		 */
 		1: new Collection<string, SavedChatInputCommand>(),
 
 		/**
-		 * Message application commands
-		 * @see {@link Collection} | {@link SavedMessageCommand}
+		 * Locally message application commands
+		 * @see {@linkcode Collection}
+		 * @see {@linkcode SavedMessageCommand}
 		 */
 		2: new Collection<string, SavedMessageCommand>(),
 
 		/**
-		 * User application commands
-		 * @see {@link Collection} | {@link SavedUserCommand}
+		 * Locally saved user application commands
+		 * @see {@linkcode Collection}
+		 * @see {@linkcode SavedUserCommand}
 		 */
 		3: new Collection<string, SavedUserCommand>(),
 	};
 
 /**
- * Collection of locally saved application command types
- * @see {@link ApplicationCommandType} | {@link Collection} | {@link SavedApplicationCommandType}
+ * {@linkcode Collection} of locally saved application command types
+ * @see {@linkcode ApplicationCommandType}
+ * @see {@linkcode Collection}
+ * @see {@linkcode SavedApplicationCommandType}
  */
 export const applicationCommandTypes: Collection<ApplicationCommandType, SavedApplicationCommandType> =
 	new Collection();
 
 /**
- * IDs of users unable to interact with the bot
- * @see {@link Snowflake}
- */
-export const blockedUsers: { global: Snowflake[]; guilds: Record<Snowflake, Snowflake[]> } = { global: [], guilds: {} };
-
-/**
- * Collection of locally saved (message) components
- * @see {@link ComponentType} | {@link Collection} | {@link SavedComponent}
+ * {@linkcode Collection} of locally saved (message) components
+ * @see {@linkcode Collection}
+ * @see {@linkcode ComponentType}
+ * @see {@linkcode SavedComponent}
  */
 export const components: Partial<Record<ComponentType, Collection<string, SavedComponent>>> = {
 	/**
 	 * Action rows
-	 * @see {@link Collection} | {@link SavedActionRow}
+	 * @see {@linkcode Collection}
+	 * @see {@linkcode SavedActionRow}
 	 */
 	1: new Collection<string, SavedActionRow>(),
 
 	/**
 	 * Button components
-	 * @see {@link Collection} | {@link SavedButtonComponent}
+	 * @see {@linkcode Collection}
+	 * @see {@linkcode SavedButtonComponent}
 	 */
 	2: new Collection<string, SavedButtonComponent>(),
 
 	/**
 	 * Channel select components
-	 * @see {@link Collection} | {@link SavedChannelSelectComponent}
+	 * @see {@linkcode Collection}
+	 * @see {@linkcode SavedChannelSelectComponent}
 	 */
 	3: new Collection<string, SavedChannelSelectMenuComponent>(),
 
 	/**
 	 * Mentionable select components
-	 * @see {@link Collection} | {@link SavedMentionableSelectComponent}
+	 * @see {@linkcode Collection}
+	 * @see {@linkcode SavedMentionableSelectComponent}
 	 */
 	4: new Collection<string, SavedMentionableSelectMenuComponent>(),
 
 	/**
 	 * Role select components
-	 * @see {@link Collection} | {@link SavedRoleSelectMenuComponent}
+	 * @see {@linkcode Collection}
+	 * @see {@linkcode SavedRoleSelectMenuComponent}
 	 */
 	5: new Collection<string, SavedRoleSelectMenuComponent>(),
 
 	/**
 	 * Select menu components
-	 * @see {@link Collection} | {@link SavedSelectMenuComponent}
+	 * @see {@linkcode Collection}
+	 * @see {@linkcode SavedSelectMenuComponent}
 	 */
 	6: new Collection<string, SavedSelectMenuComponent>(),
 
 	/**
 	 * String select components
-	 * @see {@link Collection} | {@link SavedStringSelectComponent}
+	 * @see {@linkcode Collection}
+	 * @see {@linkcode SavedStringSelectComponent}
 	 */
 	7: new Collection<string, SavedStringSelectMenuComponent>(),
 
 	/**
 	 * Text input components
-	 * @see {@link Collection} | {@link SavedTextInputComponent}
+	 * @see {@linkcode Collection}
+	 * @see {@linkcode SavedTextInputComponent}
 	 */
 	8: new Collection<string, SavedTextInputComponent>(),
 
 	/**
 	 * User select components
-	 * @see {@link Collection} | {@link SavedUserSelectComponent}
+	 * @see {@linkcode Collection}
+	 * @see {@linkcode SavedUserSelectComponent}
 	 */
 	9: new Collection<string, SavedUserSelectMenuComponent>(),
 };
 
 /**
- * Collection of locally saved component types
- * @see {@link Collection} | {@link ComponentType} | {@link SavedComponentType}
+ * {@linkcode Collection} of locally saved component types
+ * @see {@linkcode Collection}
+ * @see {@linkcode ComponentType}
+ * @see {@linkcode SavedComponentType}
  */
 export const componentTypes: Collection<ComponentType, SavedComponentType> = new Collection();
 
 /**
  * Configuration of the bot, constants and restrictions provided by discord and paths to various files
- * @see {@link Configuration}
+ * @see {@linkcode Configuration}
  */
-export const configuration: Configuration = {
-	bot: botConfiguration,
-	database: databaseConfiguration,
-	discord: Object.fromEntries(
-		Object.entries(discordConfiguration).map(([key, value]) =>
-			key === "tokenRegex" ? [key, new RegExp(value as string)] : [key, value],
-		),
-	),
-	paths,
-};
+export const configuration = await loadConfiguration(
+	relativePath(configurationPaths.configuration),
+	relativePath(configurationPaths.paths),
+);
 
 /**
- * Collection of cooldowns for servers and users
- * @see {@link Cooldowns}
+ * {@linkcode Collection} of locally saved interaction types
+ * @see {@linkcode Collection}
+ * @see {@linkcode InteractionType}
+ * @see {@linkcode SavedInteractionType}
  */
-export const cooldowns = Object.fromEntries(
-	Object.keys(InteractionType)
-		.filter((key) => isNaN(parseInt(key)))
-		.map((interactionType) => [interactionType, new Collection()]),
-) as Cooldowns;
+export const interactionTypes: Collection<InteractionType, SavedInteractionType> = new Collection();
 
 /**
- * Collection of locally saved interaction types
- * @see {@link Collection} | {@link InteractionType} | {@link SavedInteractionType}
- */
-export const interactionTypes: Collection<keyof typeof InteractionType, SavedInteractionType> = new Collection();
-
-/**
- * Collection of locally saved modals
- * @see {@link Collection} | {@link SavedModal}
+ * {@linkcode Collection} of locally saved modals
+ * @see {@linkcode Collection}
+ * @see {@linkcode SavedModal}
  */
 export const modals: Collection<string, SavedModal> = new Collection();
-
-/**
- * Collection of timestamps for any purpose
- * @see {@link Collection}
- */
-export const timestamps: Collection<string, Date> = new Collection();

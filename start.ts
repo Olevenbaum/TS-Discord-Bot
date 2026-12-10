@@ -1,7 +1,4 @@
-// Module imports
-import main from "#application";
+// Main imports
+import { main } from "#application";
 
-/** Index of the bot intended to start */
-const botIndex = 0;
-
-main(botIndex);
+main(process.argv[2]);

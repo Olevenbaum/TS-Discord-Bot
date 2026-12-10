@@ -1,9 +1,9 @@
-// External libraries imports
-import { TimestampStyles, TimestampStylesString } from "discord.js";
+// External library imports
+import { TimestampStyles, type TimestampStylesString } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import { Month, Weekday } from "./classes";
-import { BlanckTimestampString, ISO8601FormatString, TimestampString } from "./types";
+import type { BlanckTimestampString, ISO8601FormatString, TimestampString } from "./types";
 
 /**
  * Returns the current time, date or both formatted as `DD/MM/YYYY, hh:mm:ss`.

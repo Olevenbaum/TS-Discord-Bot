@@ -1,17 +1,23 @@
+# Confidential configuration data
+configuration.json
+
+# IDE configuration
 .idea
 .fleet
 .vscode
 
-node_modules
-bun.lock
-
-**/**/temp
-**/**/test.*
-
+# JS files
 *.js
 *.map.js
 
+# Log files
+**/**/log
+**/**/logs
 *.log
 
-configuration.json
-database.json
+# Modules
+node_modules
+bun.lock
+
+# Temporary files
+**/**/temp

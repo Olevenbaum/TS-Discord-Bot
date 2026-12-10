@@ -1,8 +1,15 @@
-// External libraries imports
-import { BoxOptions, BoxRenderable, CliRenderer, MouseEvent, RenderContext, TextRenderable } from "@opentui/core";
+// External library imports
+import {
+	type BoxOptions,
+	BoxRenderable,
+	CliRenderer,
+	MouseEvent,
+	type RenderContext,
+	TextRenderable,
+} from "@opentui/core";
 
-// Internal moudle imports
-import { ButtonOptions } from "../types";
+// Class & type imports
+import type { ButtonOptions } from "../types";
 
 /**
  * A button that can be clicked on. A description can be shown when hovering over the button.

@@ -1,4 +1,4 @@
-// Internal class & type imports
+// Class & type imports
 import type { ConsoleCommandBaseParameter } from "./ConsoleCommandBaseParameter";
 
 /**
@@ -11,8 +11,11 @@ export interface ConsoleCommandNumberParameter extends ConsoleCommandBaseParamet
 	 * Optional range constraint for the numeric value. If provided, the parameter value must be `>= range[0]` and `<=
 	 * range[1]`. Useful for parameters that require values within specific bounds.
 	 */
-	range?: [number, number];
+	readonly range?: [number, number];
 
-	/** The data type of the parameter, fixed to `"number"`. Indicates that this parameter expects a numeric value. */
-	type: "number";
+	/**
+	 * The data type of the parameter, fixed to `"number"`. Indicates that this parameter expects a numeric value.
+	 * @override
+	 */
+	readonly type: "number";
 }

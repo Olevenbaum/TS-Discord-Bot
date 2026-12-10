@@ -1,23 +1,23 @@
-// Class & type imports
-import type { CooldownObject } from "../../others";
-
-// External libraries imports
+// External library imports
 import { ComponentType, type MessageComponentType, ModalBuilder, ModalSubmitInteraction } from "discord.js";
 
-// Internal class & type imports
+// Module imports
+import type { CooldownConfiguration } from "#modules/interactionValidator";
+
+// Class & type imports
 import type { ModalCreateOptions } from "./CreateOptions";
 
 /**
  * Represents a Discord modal dialog loaded from a local file. Modals are popup forms that collect user input through
  * text fields and other components. They are triggered by interactions and allow structured data collection.
  */
-interface SavedModal {
+export interface SavedModal {
 	/**
 	 * Cooldown configuration for the modal to prevent spam submissions. Can specify global cooldowns or per-user
 	 * cooldowns with custom durations.
 	 * @see {@linkcode CooldownObject}
 	 */
-	cooldown?: CooldownObject;
+	cooldown?: CooldownConfiguration;
 
 	/**
 	 * Definition of the components included in the modal's action rows. Specifies which components are part of the

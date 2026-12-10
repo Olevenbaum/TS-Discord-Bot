@@ -1,10 +1,4 @@
-// Class & type imports
-import type { SavedChatInputCommand, SavedInteractionType } from "#types";
-
-// Data imports
-import { applicationCommands, configuration, timestamps } from "#variables";
-
-// External libraries imports
+// External library imports
 import {
 	ApplicationCommandType,
 	AutocompleteInteraction,
@@ -14,14 +8,23 @@ import {
 } from "discord.js";
 
 // Module imports
-import notify from "#modules/notification";
+import { notify, LogType } from "#modules/notification";
+
+// Class & type imports
+import type { SavedChatInputCommand, SavedInteractionType } from "#types";
+
+// Database model imports
+import { ApplicationCommandAutocompleteTimestamps } from "#databaseModels";
+
+// Data imports
+import { applicationCommands, configuration } from "#variables";
 
 /**
  * Interaction type handler for chat input command autocomplete requests. Provides dynamic suggestion options
  * to users while they type commands. Includes cooldown mechanisms to prevent spam and error notification flooding.
  * @see {@linkcode SavedInteractionType}
  */
-const chatInputCommandAutocompleteInteraction: SavedInteractionType = {
+export const chatInputCommandAutocompleteInteraction: SavedInteractionType = {
 	type: InteractionType.ApplicationCommandAutocomplete,
 
 	async execute(interaction: AutocompleteInteraction): Promise<void> {
@@ -30,8 +33,7 @@ const chatInputCommandAutocompleteInteraction: SavedInteractionType = {
 		 * @see {@linkcode SavedChatInputCommand}
 		 */
 		const chatInputCommand = applicationCommands[ApplicationCommandType.ChatInput]?.get(interaction.commandName) as
-			| SavedChatInputCommand
-			| undefined;
+			SavedChatInputCommand | undefined;
 
 		if (!(chatInputCommand && chatInputCommand.autocomplete)) {
 			interaction.respond([]);
@@ -40,61 +42,60 @@ const chatInputCommandAutocompleteInteraction: SavedInteractionType = {
 			 * Timestamp of the last notification sent
 			 * @see {@linkcode Date}
 			 */
-			const lastNotificationTimestamp = timestamps.get(
-				`${InteractionType[InteractionType.ApplicationCommandAutocomplete]}:${interaction.commandId}`,
+			const lastNotificationTimestamp = await ApplicationCommandAutocompleteTimestamps.findByPk(
+				interaction.commandId,
 			);
 
 			if (
 				!lastNotificationTimestamp ||
 				interaction.createdAt.getTime() >
-					lastNotificationTimestamp.getTime() + (configuration.bot.autocompleteErrorCooldown ?? 300) * 1000
+					lastNotificationTimestamp.timestamp.getTime() + configuration.autocompleteErrorCooldown * 1000
 			) {
-				timestamps.set(
-					`${InteractionType[InteractionType.ApplicationCommandAutocomplete]}:${interaction.commandId}`,
-					interaction.createdAt,
-				);
+				ApplicationCommandAutocompleteTimestamps.upsert({
+					commandId: interaction.commandId,
+					timestamp: interaction.createdAt,
+				});
 
-				notify(
-					`Found no file handling autocomplete for chat input command '${interaction.commandName}'`,
-					"ERROR",
-					`I couldn't find any file handling autocompletion for the chat input command ${chatInputApplicationCommandMention(
+				notify(`Found no file handling autocomplete for chat input command '${interaction.commandName}'`, {
+					discordMessage: `I couldn't find any file handling autocompletion for the chat input command ${chatInputApplicationCommandMention(
 						interaction.commandName,
 						interaction.commandId,
 					)}.`,
-					5,
-				);
+					type: LogType.ERROR,
+				});
 			}
 
 			return;
 		}
 
-		chatInputCommand.autocomplete(interaction).catch((error: Error) => {
+		chatInputCommand.autocomplete(interaction).catch(async (error: Error) => {
 			/** Timestamp of the last notification sent */
-			const lastNotificationTimestamp = timestamps.get(
-				`${InteractionType[InteractionType.ApplicationCommandAutocomplete]}:${interaction.commandId}`,
+			const lastNotificationTimestamp = await ApplicationCommandAutocompleteTimestamps.findByPk(
+				interaction.commandId,
 			);
 
 			if (
 				!lastNotificationTimestamp ||
 				interaction.createdAt.getTime() >
-					lastNotificationTimestamp.getTime() + (configuration.bot.autocompleteErrorCooldown ?? 300) * 1000
+					lastNotificationTimestamp.timestamp.getTime() + configuration.autocompleteErrorCooldown * 1000
 			) {
-				timestamps.set(
-					`${InteractionType[InteractionType.ApplicationCommandAutocomplete]}:${interaction.commandId}`,
-					interaction.createdAt,
-				);
+				ApplicationCommandAutocompleteTimestamps.upsert({
+					commandId: interaction.commandId,
+					timestamp: interaction.createdAt,
+				});
 
 				notify(
 					`Failed to provide autocomplete options for chat input command ${chatInputApplicationCommandMention(
 						interaction.commandName,
 						interaction.commandId,
 					)}:`,
-					error,
-					`I failed to provide autocompletion for the command ${chatInputApplicationCommandMention(
-						interaction.commandName,
-						interaction.commandId,
-					)}:\n${codeBlock(error.message)}\nHave a look at the logs for more information.`,
-					4,
+					{
+						discordMessage: `I failed to provide autocompletion for the command ${chatInputApplicationCommandMention(
+							interaction.commandName,
+							interaction.commandId,
+						)}:\n${codeBlock(error.message)}\nHave a look at the logs for more information.`,
+						error,
+					},
 				);
 			}
 		});

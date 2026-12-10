@@ -1,8 +1,8 @@
-// Class & type imports
-import type { SavedEventType } from "#types";
-
-// External libraries imports
+// External library imports
 import { Events } from "discord.js";
+
+// Class & type imports
+import type { SavedEvent } from "#types";
 
 /**
  * Template for Discord event handlers. Copy this file, implement the {@linkcode SavedEventType.execute} method for your
@@ -11,7 +11,7 @@ import { Events } from "discord.js";
  * for the same event.
  * @see {@linkcode SavedEventType}
  */
-const eventType: SavedEventType = {
+export const eventType: SavedEvent<Events> = {
 	type: Events,
 
 	async execute(): Promise<void> {},

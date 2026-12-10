@@ -5,19 +5,23 @@
 	},
 	"description": "",
 	"devDependencies": {
-		"@types/bun": "latest"
+		"@types/bun": "latest",
+		"ajv": "^8.20.0",
+		"prettier": "latest",
+		"ts-json-schema-generator": "latest",
+		"typescript": "latest"
 	},
 	"dependencies": {
-		"@opentui/core": "^0.1.107",
-		"@sequelize/postgres": "^7.0.0-alpha.48",
-		"discord.js": "^14.27.0",
-		"sequelize": "^6.37.8"
+		"@opentui/core": "latest",
+		"@sequelize/core": "7.0.0-alpha.48",
+		"@sequelize/postgres": "7.0.0-alpha.48",
+		"discord.js": "latest"
 	},
 	"displayName": "Typescript Discord Bot",
 	"imports": {
 		"#application": "./application/index.ts",
-		"#extensions": "./extensions/index.ts",
-		"#classes": "./classes/index.ts",
+		"#constants": "./resources/constants.ts",
+		"#databaseModels": "./resources/database/index.ts",
 		"#modules/*": "./modules/*/index.ts",
 		"#types": "./types/index.ts",
 		"#variables": "./resources/variables.ts"
@@ -26,14 +30,18 @@
 	"main": "start.ts",
 	"name": "ts-discord-bot",
 	"peerDependencies": {
-		"typescript": "^5.9.3"
+		"typescript": "latest"
 	},
 	"private": true,
 	"readme": "README.md",
 	"scripts": {
-		"start": "bun .",
-		"test": "bun temp/test.ts",
-		"test.js": "bun temp/test.js"
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"schema": "bun run modules/schema/generateSchema.ts",
+		"schema:configuration": "bun run modules/schema/generateSchema.ts UnresolvedConfiguration",
+		"schema:paths": "bun run modules/schema/generateSchema.ts UnresolvedPaths",
+		"startRandom": "bun .",
+		"typecheck": "tsc --noEmit"
 	},
-	"type": "commonjs"
+	"type": "module"
 }

@@ -1,18 +1,17 @@
-// Class & type imports
-import type { BotData } from "#types";
+// External library imports
+import { Client, GatewayIntentBits } from "discord.js";
+import { type ModelStatic, Sequelize } from "@sequelize/core";
+import { PostgresDialect } from "@sequelize/postgres";
+
+// Module imports
+import { ConsoleHandler } from "#modules/cli";
+import { configurationPaths, saveConfiguration } from "#modules/configuration";
+import { readFiles, relativePath } from "#modules/fileReader";
+import { notify, LogType } from "#modules/notification";
+import { updateAll } from "#modules/update";
 
 // Data imports
 import { configuration } from "#variables";
-
-// External library imports
-import { Client, DiscordAPIError, GatewayIntentBits } from "discord.js";
-import { Sequelize } from "sequelize";
-
-// Module imports
-import "../extensions/Array";
-import ConsoleHandler from "#modules/cli";
-import notify from "#modules/notification";
-import { updateFiles } from "#modules/update";
 
 /**
  * Console interface for viewing logs and interacting with the bot directly through the command line.
@@ -36,73 +35,65 @@ export const client = new Client({
 
 /**
  * Database connection instance initialized from configuration, or null if database configuration is not provided.
- * Provides access to the Sequelize ORM for database operations.
+ * Provides access to the Sequelize ORM for database operations. The models are added when the application starts.
  * @see {@linkcode Sequelize}
  */
-export const database: Sequelize | null = configuration.database ? new Sequelize(configuration.database) : null;
+export const database: Sequelize<PostgresDialect> = new Sequelize({
+	...configuration.database,
+	dialect: PostgresDialect,
+});
 
 /**
- * Starts the Discord bot and initializes the CLI, handling authentication and database connection. Supports multiple
- * bot configurations and debugging mode. Automatically updates event type files on startup and authenticates the
- * database connection if configured.
- * @param botIndex - Index of the bot to use when multiple bots are configured. Defaults to `0`.
+ * Starts the Discord bot and initializes the CLI, handling database connection and authentication. The bot does not
+ * start if the database is configured but cannot be reached. Supports multiple bot configurations. Automatically
+ * updates event type files on startup.
+ * @param botName Name of the bot to use when multiple bots are configured. A random bot starts if not set.
  */
-export async function main(botIndex: number = 0): Promise<void> {
-	notify("Bot is starting...", "INFORMATION");
+export async function main(botName?: string): Promise<void> {
+	notify("Bot is starting...", LogType.INFORMATION);
 
-	await updateFiles(["eventTypes"]);
-
-	if (Array.isArray(configuration.bot.botData)) {
-		configuration.bot.botData.rotate(botIndex);
-
-		/**
-		 * Whether the bot was logged in successfully
-		 * @see {@linkcode BotData}
-		 */
-		const success = await configuration.bot.botData.asyncFind(async (bot) => {
-			if (bot.token && configuration.discord.tokenRegex.test(bot.token)) {
-				return await client
-					.login(bot.token)
-					.then((returnedToken) => {
-						return bot.token === returnedToken;
-					})
-					.catch((error: Error) => {
-						if (error instanceof DiscordAPIError) {
-							notify(error);
-
-							return Boolean(configuration.bot.enableBotIteration);
-						} else {
-							throw error;
-						}
-					});
-			}
-
-			notify(`Invalid token provided for bot with ID '${bot.applicationId}'`, "WARNING");
-
-			return Boolean(configuration.bot.enableBotIteration);
-		});
-
-		if (!success && configuration.bot.enableBotIteration) {
-			notify("No bot with valid token was found", "WARNING");
-		}
-	} else {
-		await client.login(configuration.bot.botData.token).catch((error: Error) => {
-			if (error instanceof DiscordAPIError) {
-				notify(error);
-			} else {
-				throw error;
-			}
-		});
-	}
+	await updateAll(["eventTypes"]);
 
 	if (database) {
-		await database
-			.authenticate()
-			.then(() => {
-				notify("Established connection to database", "SUCCESS");
-			})
-			.catch((error: Error) => {
-				notify("Unable to connect to the database:", error);
-			});
+		try {
+			database.addModels(await readFiles<ModelStatic>(configuration.paths.databaseModels));
+
+			await database.authenticate();
+
+			notify("Established connection to database", LogType.INFORMATION);
+
+			await database.sync();
+		} catch (error) {
+			notify("Unable to set up the database:", { error: error as Error });
+
+			return;
+		}
 	}
+
+	/** Bot to start up */
+	const bot =
+		(botName
+			? configuration.botData.find(
+					(bot) => bot.name.normalize("NFKC").toLowerCase() === botName.normalize("NFKC").toLowerCase(),
+				)
+			: undefined) ?? configuration.botData.random();
+
+	if (!bot) {
+		notify("No valid bot configuration available", LogType.ERROR);
+
+		return;
+	}
+
+	await client
+		.login(bot.token)
+		.then(async () => {
+			await client.application?.fetch();
+
+			bot.name = client.application?.name ?? bot.name;
+
+			saveConfiguration(relativePath(configurationPaths.configuration));
+		})
+		.catch((error: Error) => {
+			notify("Failed to login", { error });
+		});
 }

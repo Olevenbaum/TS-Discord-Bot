@@ -1,43 +1,31 @@
-// Class & type imports
-import type { SavedEventType, SavedInteractionType } from "#types";
-
-// Data imports
-import { blockedUsers, configuration, interactionTypes } from "#variables";
-
-// External libraries imports
-import { bold, codeBlock, Events, type Interaction, InteractionType, MessageFlags } from "discord.js";
+// External library imports
+import { bold, codeBlock, Events, InteractionType, MessageFlags } from "discord.js";
 
 // Module imports
-import notify from "#modules/notification";
+import { validate } from "#modules/interactionValidator";
+import { notify, LogType } from "#modules/notification";
+
+// Class & type imports
+import type { SavedEvent, SavedInteractionType } from "#types";
+
+// Data imports
+import { interactionTypes } from "#variables";
 
 /**
  * Event handler for all Discord interactions. Routes interactions to their respective type handlers and manages blocked
  * users and bot interaction permissions. Provides user feedback for unhandled interaction types and manages error
  * handling for interaction execution failures.
- * 
+ *
  * More information on interactions can be found on the
  * {@link https://discord.com/developers/docs/interactions/overview | Discord Developer Portal}.
- * @see {@linkcode SavedEventType}
+ * @see {@linkcode SavedEvent}
  */
-const interactionCreate: SavedEventType = {
+const interactionCreate: SavedEvent<Events.InteractionCreate> = {
 	type: Events.InteractionCreate,
 
-	async execute(interaction: Interaction): Promise<void> {
+	async execute(interaction) {
 		if (interaction.type !== InteractionType.ApplicationCommandAutocomplete) {
-			if (
-				(configuration.bot.enableBlockedUsers ?? true) &&
-				(blockedUsers.global.includes(interaction.user.id) ||
-					(interaction.inGuild() && blockedUsers.guilds[interaction.guildId]?.includes(interaction.user.id)))
-			) {
-				interaction.reply({
-					content: "I'm sorry, you are currently not allowed to interact with me.",
-					flags: MessageFlags.Ephemeral,
-				});
-
-				return;
-			} else if (!configuration.bot.enableBotInteraction && interaction.user.bot) {
-				interaction.reply("I'm sorry, but I'm not allowed to respond to interactions from bots.");
-
+			if (!(await validate(interaction))) {
 				return;
 			}
 		}
@@ -46,7 +34,7 @@ const interactionCreate: SavedEventType = {
 		 * Interaction type handler matching the interaction type
 		 * @see {@linkcode SavedInteractionType}
 		 */
-		const interactionType = interactionTypes.get(InteractionType[interaction.type] as keyof typeof InteractionType);
+		const interactionType = interactionTypes.get(interaction.type);
 
 		if (!interactionType) {
 			if (interaction.type !== InteractionType.ApplicationCommandAutocomplete) {
@@ -58,12 +46,10 @@ const interactionCreate: SavedEventType = {
 				});
 			}
 
-			notify(
-				`Found no file handling interaction type '${InteractionType[interaction.type]}'`,
-				"ERROR",
-				`I couldn't find any file handling the interaction type ${bold(InteractionType[interaction.type])}.`,
-				5,
-			);
+			notify(`Found no file handling interaction type '${InteractionType[interaction.type]}'`, {
+				discordMessage: `I couldn't find any file handling the interaction type ${bold(InteractionType[interaction.type])}.`,
+				type: LogType.ERROR,
+			});
 
 			return;
 		}
@@ -78,14 +64,12 @@ const interactionCreate: SavedEventType = {
 				});
 			}
 
-			notify(
-				`Failed to execute interaction type '${InteractionType[interaction.type]}':`,
-				error,
-				`I failed to execute the interaction type ${bold(InteractionType[interaction.type])}:\n${codeBlock(
+			notify(`Failed to execute interaction type '${InteractionType[interaction.type]}':`, {
+				discordMessage: `I failed to execute the interaction type ${bold(InteractionType[interaction.type])}:\n${codeBlock(
 					error.message,
 				)}\nHave a look at the logs for more information.`,
-				4,
-			);
+				error,
+			});
 		});
 	},
 };

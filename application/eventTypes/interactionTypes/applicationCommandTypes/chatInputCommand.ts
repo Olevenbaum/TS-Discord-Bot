@@ -1,10 +1,4 @@
-// Class & type imports
-import type { SavedApplicationCommandType, SavedChatInputCommand } from "#types";
-
-// Data imports
-import { applicationCommands } from "#variables";
-
-// External libraries imports
+// External library imports
 import {
 	ApplicationCommandType,
 	chatInputApplicationCommandMention,
@@ -13,13 +7,17 @@ import {
 	Collection,
 	MessageFlags,
 	Team,
-	underline,
 	User,
 } from "discord.js";
 
 // Module imports
-import notify from "#modules/notification";
-import { updateCooldown, validateCooldown } from "#modules/utilities";
+import { LogType, notify } from "#modules/notification";
+
+// Class & type imports
+import type { SavedApplicationCommandType, SavedChatInputCommand } from "#types";
+
+// Data imports
+import { applicationCommands } from "#variables";
 
 /**
  * Application command type handler for chat input commands (slash commands). Manages command execution, owner
@@ -27,7 +25,7 @@ import { updateCooldown, validateCooldown } from "#modules/utilities";
  * for command execution failures.
  * @see {@linkcode SavedApplicationCommandType}
  */
-const chatInputCommandInteraction: SavedApplicationCommandType = {
+export const chatInputCommandInteraction: SavedApplicationCommandType = {
 	type: ApplicationCommandType.ChatInput,
 
 	async execute(interaction: ChatInputCommandInteraction): Promise<void> {
@@ -48,15 +46,13 @@ const chatInputCommandInteraction: SavedApplicationCommandType = {
 				flags: MessageFlags.Ephemeral,
 			});
 
-			notify(
-				`Found no file handling chat input command '${interaction.commandName}'`,
-				"ERROR",
-				`I couldn't find any file handling the chat input command ${chatInputApplicationCommandMention(
+			notify(`Found no file handling chat input command '${interaction.commandName}'`, {
+				discordMessage: `I couldn't find any file handling the chat input command ${chatInputApplicationCommandMention(
 					interaction.commandName,
 					interaction.commandId,
 				)}.`,
-				5,
-			);
+				type: LogType.ERROR,
+			});
 
 			return;
 		}
@@ -82,48 +78,23 @@ const chatInputCommandInteraction: SavedApplicationCommandType = {
 			}
 		}
 
-		/**
-		 * Whether the cooldown expired or the time (in seconds) a user has to wait till they can use the chat input
-		 * command again
-		 */
-		const cooldownValidation = await validateCooldown(chatInputCommand, interaction);
-
-		if (typeof cooldownValidation === "number") {
+		await chatInputCommand.execute(interaction).catch(async (error: Error) => {
 			interaction.reply({
-				content: `You need to wait ${underline(
-					cooldownValidation.toString(),
-				)} more seconds before using the command ${chatInputApplicationCommandMention(
+				content: `I'm sorry, but there was an error handling your interaction with the command ${chatInputApplicationCommandMention(
 					interaction.commandName,
 					interaction.commandId,
-				)} again. Please be patient.`,
+				)}.`,
 				flags: MessageFlags.Ephemeral,
 			});
 
-			return;
-		}
-
-		await chatInputCommand
-			.execute(interaction)
-			.then(() => updateCooldown("ApplicationCommand", chatInputCommand, interaction))
-			.catch(async (error: Error) => {
-				interaction.reply({
-					content: `I'm sorry, but there was an error handling your interaction with the command ${chatInputApplicationCommandMention(
-						interaction.commandName,
-						interaction.commandId,
-					)}.`,
-					flags: MessageFlags.Ephemeral,
-				});
-
-				notify(
-					`Failed to execute chat input command '${interaction.commandName}':`,
-					error,
-					`I failed to execute the chat input command ${chatInputApplicationCommandMention(
-						interaction.commandName,
-						interaction.commandId,
-					)}:\n${codeBlock(error.message)}\nHave a look at the logs for more information.`,
-					4,
-				);
+			notify(`Failed to execute chat input command '${interaction.commandName}':`, {
+				discordMessage: `I failed to execute the chat input command ${chatInputApplicationCommandMention(
+					interaction.commandName,
+					interaction.commandId,
+				)}:\n${codeBlock(error.message)}\nHave a look at the logs for more information.`,
+				error,
 			});
+		});
 	},
 };
 

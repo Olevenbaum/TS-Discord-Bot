@@ -1,11 +1,11 @@
+// External library imports
+import { ActionRowBuilder, ComponentType, ModalActionRowComponentBuilder, ModalBuilder } from "discord.js";
+
 // Class & type imports
 import { SavedModal, SavedModalComponent } from "../../../types";
 
 // Data imports
 import { components } from "#variables";
-
-// External libraries imports
-import { ActionRowBuilder, ComponentType, ModalActionRowComponentBuilder, ModalBuilder } from "discord.js";
 
 /** Template for modal */
 const modal: SavedModal = {
@@ -19,8 +19,7 @@ const modal: SavedModal = {
 		for (const includedComponent of this.includedComponents) {
 			/** Text input component that should be added */
 			const modalComponent = components[includedComponent.type as ComponentType]?.get(includedComponent.name) as
-				| SavedModalComponent
-				| undefined;
+				SavedModalComponent | undefined;
 
 			if (!modalComponent) {
 				throw Error(`Found no modal action row component with name '${includedComponent.name}'`);

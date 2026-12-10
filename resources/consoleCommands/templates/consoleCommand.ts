@@ -1,4 +1,4 @@
-// Type imports
+// Class & type imports
 import { ConsoleCommand } from "#types";
 
 /** Template for console command */

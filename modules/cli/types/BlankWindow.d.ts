@@ -1,19 +1,22 @@
-// External libraries imports
+// External library imports
 import { BoxRenderable, Renderable, type RenderableOptions } from "@opentui/core";
 
-// Internal module imports
+// Class & type imports
 import { ButtonRenderable, CLIView, ConsoleHandler } from "../classes";
 
 /** Window that can be displayed in the main area of the CLI. */
-export interface BlankWindow {
+interface BlankWindow {
 	/**
 	 * ID of the window. For registration and access purposes only.
 	 * @see {@linkcode CLIView}
 	 */
-	id: CLIView;
+	readonly id: CLIView;
 
 	/** Description of the windows content. */
-	description: string;
+	readonly description: string;
+
+	/** Title of the window. Displayed at the top and in the menu. */
+	readonly title: string;
 
 	/**
 	 * Creates the options of the context menu at the bottom.
@@ -22,9 +25,6 @@ export interface BlankWindow {
 	 * @see {@linkcode ButtonRenderable}
 	 */
 	createMenuOptions?: (handler: ConsoleHandler<true>) => ButtonRenderable[];
-
-	/** Title of the window. Displayed at the top and in the menu. */
-	title: string;
 
 	/**
 	 * Creates the renderable to be added to the renderer.

@@ -1,10 +1,4 @@
-// Class & type imports
-import { SavedChatInputCommand } from "../../../types";
-
-// Data imports
-import { blockedUsers, configuration } from "#variables";
-
-// External libraries imports
+// External library imports
 import {
 	ApplicationCommandType,
 	chatInputApplicationCommandMention,
@@ -16,11 +10,19 @@ import {
 	User,
 	userMention,
 } from "discord.js";
+
+// Development environment imports
 import fs from "fs";
 
 // Module imports
 import { relativePath } from "../../../modules/fileReader";
 import notify from "../../../modules/notification";
+
+// Class & type imports
+import { SavedChatInputCommand } from "../../../types";
+
+// Data imports
+import { blockedUsers, configuration } from "#variables";
 
 /** Chat input command to manage blocked users */
 const chatInputCommand: SavedChatInputCommand = {
@@ -61,15 +63,13 @@ const chatInputCommand: SavedChatInputCommand = {
 		await interaction.client.application.fetch();
 
 		// Block interaction if user has no permission to use it
-		if (
-			!(
-				(interaction.inGuild() && interaction.options.getSubcommand().toUpperCase() !== "ENABLE") ||
-				(interaction.client.application.owner instanceof User &&
-					interaction.user.id === interaction.client.application.owner.id) ||
-				(interaction.client.application.owner instanceof Team &&
-					!interaction.client.application.owner.members.some((member) => member.id === interaction.user.id))
-			)
-		) {
+		if (!(
+			(interaction.inGuild() && interaction.options.getSubcommand().toUpperCase() !== "ENABLE") ||
+			(interaction.client.application.owner instanceof User &&
+				interaction.user.id === interaction.client.application.owner.id) ||
+			(interaction.client.application.owner instanceof Team &&
+				!interaction.client.application.owner.members.some((member) => member.id === interaction.user.id))
+		)) {
 			await interaction.reply({
 				content: `You don't have permission to use this command${
 					interaction.options.getSubcommand().toUpperCase() === "ENABLE" ? "" : " in DMs"

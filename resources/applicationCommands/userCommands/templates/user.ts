@@ -1,11 +1,11 @@
-// Class & type imports
-import { SavedUserCommand } from "../../../../types";
-
-// External libraries imports
+// External library imports
 import { ApplicationCommandType, ContextMenuCommandBuilder, UserContextMenuCommandInteraction } from "discord.js";
 
+// Class & type imports
+import type { SavedUserCommand } from "#types";
+
 /** Template for user command */
-const userCommand: SavedUserCommand = {
+export const userCommand: SavedUserCommand = {
 	data: new ContextMenuCommandBuilder(),
 
 	type: ApplicationCommandType.User,

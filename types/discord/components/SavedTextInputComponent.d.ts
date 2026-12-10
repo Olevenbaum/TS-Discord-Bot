@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ComponentType, TextInputBuilder } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedModalComponent } from "./SavedModalComponent";
 import type { TextInputComponentCreateOptions } from "./CreateOptions";
 
@@ -10,7 +10,7 @@ import type { TextInputComponentCreateOptions } from "./CreateOptions";
  * dialogs to collect text input from users. They extend modal components with text-specific creation capabilities.
  * @see {@linkcode SavedModalComponent}
  */
-interface SavedTextInputComponent extends SavedModalComponent {
+export interface SavedTextInputComponent extends SavedModalComponent {
 	/**
 	 * The component type, fixed to {@linkcode ComponentType.TextInput} for text input components.
 	 * @see {@linkcode ComponentType.TextInput}

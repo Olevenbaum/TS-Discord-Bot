@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ComponentType, type MessageComponentType, type ModalActionRowComponentBuilder } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedComponent } from "./SavedComponent";
 import type { ComponentCreateOptions } from "./CreateOptions";
 
@@ -10,7 +10,7 @@ import type { ComponentCreateOptions } from "./CreateOptions";
  * dialogs to collect user input. They extend the base component with modal-specific creation capabilities.
  * @see {@linkcode SavedComponent}
  */
-interface SavedModalComponent extends SavedComponent {
+export interface SavedModalComponent extends SavedComponent {
 	/**
 	 * The component type, excluding message component types since modals use different component builders.
 	 * @see {@linkcode ComponentType}

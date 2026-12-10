@@ -1,4 +1,4 @@
-// Internal module imports
+// Class & type imports
 import type { ConsoleCommandBaseParameter } from "./ConsoleCommandBaseParameter";
 
 /**
@@ -12,15 +12,18 @@ export interface ConsoleCommandStringParameter extends ConsoleCommandBaseParamet
 	 * options. Can be a static array or a function that returns the options dynamically. Useful for parameters with a
 	 * fixed set of choices.
 	 */
-	options?: string[] | (() => string[]);
+	readonly options?: string[] | (() => string[]);
 
 	/**
 	 * Optional regular expression pattern that the parameter value must match. If provided, the value is validated
 	 * against this pattern during command execution. Useful for parameters requiring specific formats.
 	 * @see {@linkcode RegExp}
 	 */
-	pattern?: RegExp;
+	readonly pattern?: RegExp;
 
-	/** The data type of the parameter, fixed to `"string"`. Indicates that this parameter expects a string value. */
-	type: "string";
+	/**
+	 * The data type of the parameter, fixed to `"string"`. Indicates that this parameter expects a string value.
+	 * @override
+	 */
+	readonly type: "string";
 }

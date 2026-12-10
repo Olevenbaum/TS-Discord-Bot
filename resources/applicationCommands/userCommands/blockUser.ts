@@ -1,10 +1,4 @@
-// Class & type imports
-import { SavedUserCommand } from "../../../types";
-
-// Data imports
-import { blockedUsers, configuration } from "#variables";
-
-// External libraries imports
+// External library imports
 import {
 	ApplicationCommandType,
 	ApplicationIntegrationType,
@@ -16,10 +10,18 @@ import {
 	userMention,
 } from "discord.js";
 
-// Module imports
+// Development environment imports
 import fs from "fs";
+
+// Module imports
 import { relativePath } from "../../../modules/fileReader";
 import notify from "../../../modules/notification";
+
+// Class & type imports
+import { SavedUserCommand } from "../../../types";
+
+// Data imports
+import { blockedUsers, configuration } from "#variables";
 
 /** Block user command */
 const userCommand: SavedUserCommand = {

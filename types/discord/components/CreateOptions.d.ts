@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ButtonStyle, ChannelType, type ComponentEmojiResolvable, TextInputStyle } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedActionRow } from "./SavedActionRow";
 import type { SavedButtonComponent } from "./SavedButtonComponent";
 import type { SavedChannelSelectMenuComponent } from "./SavedChannelSelectMenuComponent";
@@ -71,7 +71,7 @@ interface ButtonComponentCreateOptions extends MessageComponentCreateOptions {
  * Channel select menus allow users to choose from available channels in a guild.
  * @see {@linkcode SelectMenuComponentCreateOptions}
  */
-interface ChannelSelectMenuComponentCreateOptions extends SelectMenuComponentCreateOptions {
+export interface ChannelSelectMenuComponentCreateOptions extends SelectMenuComponentCreateOptions {
 	/**
 	 * Restricts the selectable channels to specific types. Only channels matching these types will appear in the
 	 * selection menu.
@@ -185,4 +185,4 @@ interface TextInputComponentCreateOptions extends ComponentCreateOptions {
  * select menus allow selecting Discord users from the current context.
  * @see {@linkcode SelectMenuComponentCreateOptions}
  */
-interface UserSelectMenuComponentCreateOptions extends SelectMenuComponentCreateOptions {}
+export interface UserSelectMenuComponentCreateOptions extends SelectMenuComponentCreateOptions {}

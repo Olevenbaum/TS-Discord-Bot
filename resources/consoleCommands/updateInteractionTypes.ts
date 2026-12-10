@@ -1,14 +1,14 @@
+// External library imports
+import { InteractionType } from "discord.js";
+
+// Module imports
+import { updateInteractionTypes } from "../../modules/update";
+
 // Class & type imports
 import { ConsoleCommand } from "../../types";
 
 // Data imports
 import { interactionTypes } from "../../resources/variables";
-
-// External libraries imports
-import { InteractionType } from "discord.js";
-
-// Module imports
-import { updateInteractionTypes } from "../../modules/update";
 
 /** Console command to update interaction types */
 const consoleCommand: ConsoleCommand = {

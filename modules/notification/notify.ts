@@ -1,119 +1,59 @@
+// External library imports
+import { bold, PermissionFlagsBits, Team, User, userMention } from "discord.js";
+
+// Module imports
+import { checkRecipient } from "./checkRecipient";
+
+// Class & type imports
+import { LogType } from "./classes";
+import type { NotificationOption } from "./types";
+
 // Data imports
 import { cli, client } from "#application";
 import { configuration } from "#variables";
 
-// External libraries imports
-import { Team, TeamMemberMembershipState, User, userMention } from "discord.js";
-
-// Internal class & type imports
-import { LogType } from "./classes";
-import type { LogLevel } from "./types";
-
-// Internal module imports
-import testNotification from "./testNotification";
+/**
+ * Sends a log message to the console.
+ * @param message Message to print
+ * @param options Options to modify the message or add details.
+ * @see {@linkcode NotificationOption}
+ */
+export async function notify(message: string, options: NotificationOption): Promise<void>;
 
 /**
  * Sends a log message to the console.
  * @param message Message to print
- * @param type Type of the message
- * @see {@linkcode LogType}
+ * @param type The type of notification. Defaults to `false`.
+ * @see {@linkcode NotificationOption}
  */
-export function notify(message: string, type: LogType | keyof typeof LogType): void;
+export async function notify(message: string, type: LogType): Promise<void>;
 
-/**
- * Sends an error message to the console.
- * @param error The error to print
- * @see {@linkcode Error}
- */
-export function notify(error: Error): void;
-
-/**
- * Sends an error message to the console.
- * @param message Message to add context to the error
- * @param error The error to print
- * @see {@linkcode Error}
- */
-export function notify(message: string, error: Error): void;
-
-/**
- * Sends a log message to the console and to the owner(s) of the bot, if wanted and the CLI does not run in debugging
- * mode.
- * @param message Message to print to console and send to bot owner(s)
- * @param type Type of the message
- * @param sendToDiscord Whether to send the message to bot owner(s)
- * @param level Level of the message sent to bot owner(s)
- * @see {@linkcode LogLevel}
- * @see {@linkcode LogType}
- */
-export function notify(
-	message: string,
-	type: LogType | keyof typeof LogType,
-	sendToDiscord: boolean,
-	level?: LogLevel,
-): void;
-
-/**
- * Sends an error message to the console and to the owner(s) of the bot, if wanted and the CLI does not run in debugging
- * mode.
- * @param message Message to add context to the error
- * @param error The error to print and send to bot owner(s)
- * @param sendToDiscord Whether to send the message to bot owner(s)
- * @param level Level of the message sent to bot owner(s)
- * @see {@linkcode LogLevel}
- * @see {@linkcode LogType}
- */
-export function notify(message: string, error: Error, sendToDiscord: boolean, level?: LogLevel): void;
-
-/**
- * Sends a log message to the console and to the owner(s) of the bot, if wanted and the CLI does not run in debugging
- * mode.
- * @param message Message to print to console
- * @param type Type of the message
- * @param discordMessage Message to send to bot owner(s)
- * @param level Level of the message sent to bot owner(s)
- * @see {@linkcode LogLevel}
- * @see {@linkcode LogType}
- */
-export async function notify(
-	message: string,
-	type: LogType | keyof typeof LogType,
-	discordMessage: string,
-	level?: LogLevel,
-): Promise<void>;
-
-/**
- * Sends an error message to the console and to the owner(s) of the bot, if wanted and the CLI does not run in debugging
- * mode.
- * @param message Message to add context to the error
- * @param error The error to print and send to bot owner(s)
- * @param discordMessage Message to send to bot owner(s)
- * @param level Level of the message sent to bot owner(s)
- * @see {@linkcode LogLevel}
- * @see {@linkcode LogType}
- */
-export async function notify(message: string, error: Error, discordMessage: string, level?: LogLevel): Promise<void>;
-
-export async function notify(
-	message: string | Error,
-	x: Error | LogType | keyof typeof LogType = LogType.ERROR,
-	y?: string | boolean,
-	level: LogLevel = 0,
-): Promise<void> {
+export async function notify(message: string, x: LogType | NotificationOption): Promise<void> {
 	/**
-	 * Type of the message.
-	 * @see {@linkcode LogType}
+	 * @see {@linkcode NotificationOption}
 	 */
-	const type = x instanceof Error ? LogType.ERROR : typeof x === "string" ? LogType[x] : x;
+	const options: NotificationOption = typeof x === "number" ? { type: x } : x;
 
-	switch (type) {
+	if (options.error) {
+		options.type = LogType.ERROR;
+	}
+
+	if (options.discordMessage) {
+		options.discord = true;
+	}
+
+	/** Shortcut for {@linkcode configuration.notifications} */
+	const preference = configuration.notifications;
+
+	switch (options.type) {
 		case LogType.DEBUG:
 			cli.debug(message);
 
 			break;
 
 		case LogType.ERROR:
-			if (x instanceof Error) {
-				cli.error(message, x);
+			if (options.error) {
+				cli.error(message, options.error);
 
 				break;
 			}
@@ -139,55 +79,78 @@ export async function notify(
 
 		default:
 			cli.debug(message);
+
+			options.type = LogType.DEBUG;
 	}
 
-	if (y && client.isReady() && testNotification(type, level)) {
-		/** Message to send to bot owner or team members */
-		const discordMessage = (typeof y === "string" ? y : (message as string))
-			.replaceAll("@bot", userMention(client.user.id))
-			.replaceAll(
-				"@owner",
-				client.application.owner instanceof User
-					? userMention(client.application.owner.id)
-					: userMention(client.application.owner?.ownerId ?? ""),
-			)
-			.replaceAll("@team", client.application.owner instanceof Team ? client.application.owner.name : "");
-
-		/**
-		 * Discord users to receive the notification
-		 * @see {@linkcode User}
-		 */
-		const receivers: User[] = [];
-
+	if (options.discord && checkRecipient(options.type) && client.isReady()) {
 		await client.application.fetch();
 
-		if (client.application.owner instanceof User) {
-			receivers.push(client.application.owner);
-		} else if (client.application.owner instanceof Team) {
-			client.application.owner.members.forEach((teamMember) => {
-				if (!["boolean", "number"].includes(typeof configuration.bot.notifications)) {
-					receivers.push(teamMember.user);
-					return;
-				}
+		if (client.application.owner) {
+			/** Message to send to bot owner or team members */
+			const discordMessage = (
+				typeof options.discordMessage !== "string"
+					? (options.discordMessage?.content ?? message)
+					: options.discordMessage
+			)
+				.replaceAll("@bot", userMention(client.user.id))
+				.replaceAll(
+					"@owner",
+					client.application.owner instanceof User
+						? userMention(client.application.owner.id)
+						: userMention(client.application.owner.ownerId!),
+				)
+				.replaceAll(
+					"@team",
+					client.application.owner instanceof Team
+						? bold(client.application.owner.name)
+						: userMention(client.application.owner.id),
+				);
 
-				if (
-					(typeof configuration.bot.notifications !== "boolean" &&
-						typeof configuration.bot.notifications !== "number" &&
-						(("excludedMembers" in configuration.bot.notifications! &&
-							configuration.bot.notifications.excludedMembers?.includes(teamMember.user.id)) ||
-							("excludedRoles" in configuration.bot.notifications! &&
-								configuration.bot.notifications.excludedRoles?.includes(teamMember.role)))) ||
-					teamMember.membershipState === TeamMemberMembershipState.Invited
-				) {
-					return;
-				}
+			/**
+			 * Discord users to receive the notification
+			 * @see {@linkcode User}
+			 */
+			const receivers: User[] = [];
 
-				receivers.push(teamMember.user);
-			});
+			if (client.application.owner instanceof User) {
+				receivers.push(client.application.owner);
+			} else if (client.application.owner instanceof Team) {
+				client.application.owner.members.forEach((teamMember) => {
+					if (checkRecipient(options.type!, teamMember)) {
+						receivers.push(teamMember.user);
+					}
+				});
+			}
+
+			Promise.all(
+				receivers.map((receiver) =>
+					receiver.send(discordMessage.replaceAll("@member", userMention(receiver.id))),
+				),
+			);
+
+			if (typeof preference !== "boolean" && preference.forwardToChannel) {
+				client.channels
+					.fetch(preference.forwardToChannel)
+					.then((channel) => {
+						if (
+							channel?.isTextBased() &&
+							!channel.isDMBased() &&
+							channel?.isSendable() &&
+							channel.permissionsFor(client.application!.id)?.has([PermissionFlagsBits.SendMessages])
+						) {
+							channel.send(
+								typeof options.discordMessage === "string"
+									? discordMessage.replaceAll("@member", "@here")
+									: { ...options, content: discordMessage.replaceAll("@member", "@here") },
+							);
+						}
+					})
+					.catch((error) => {
+						notify("", { error, type: LogType.ERROR });
+						delete preference.forwardToChannel;
+					});
+			}
 		}
-
-		await Promise.all(
-			receivers.map((user) => user.send(discordMessage.replaceAll("@member", userMention(user.id)))),
-		);
 	}
 }

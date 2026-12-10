@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ActionRowBuilder, ComponentType } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { SavedComponent } from "./SavedComponent";
 import type { ActionRowCreateOptions } from "./CreateOptions";
 
@@ -10,7 +10,7 @@ import type { ActionRowCreateOptions } from "./CreateOptions";
  * components in a horizontal layout, organizing interactive elements within messages or modals.
  * @see {@linkcode SavedComponent}
  */
-interface SavedActionRow extends SavedComponent {
+export interface SavedActionRow extends SavedComponent {
 	/**
 	 * List of components inside the action row. Either only message components **or** only modal components can be
 	 * added. In case of message components, the number of elements must not exceed five. For modal components this

@@ -1,7 +1,7 @@
-// External libraries imports
+// External library imports
 import { ComponentBuilder, ComponentType } from "discord.js";
 
-// Internal class & type imports
+// Class & type imports
 import type { ComponentCreateOptions } from "./CreateOptions";
 
 /**
@@ -9,7 +9,7 @@ import type { ComponentCreateOptions } from "./CreateOptions";
  * buttons, select menus, and text inputs that can be attached to messages. This interface defines the structure for
  * component definitions that can be instantiated with various options.
  */
-interface SavedComponent {
+export interface SavedComponent {
 	/**
 	 * A unique identifier for the component, used for registration and lookup. Should be descriptive and unique within
 	 * the component collection.

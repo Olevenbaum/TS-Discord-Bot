@@ -1,8 +1,8 @@
-// External libraries imports
+// External library imports
 import { BoxOptions } from "@opentui/core";
 
-// Intern module imports
-import { ButtonGroupRenderable } from "../classes/ButtonGroupRenderable";
+// Class & type imports
+import { ButtonGroupRenderable } from "../classes";
 
 /**
  * Options to pass when creating a {@linkcode ButtonGroupRenderable}.

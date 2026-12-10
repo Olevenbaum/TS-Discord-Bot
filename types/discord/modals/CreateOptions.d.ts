@@ -5,7 +5,7 @@ import type { ActionRowCreateOptions, ComponentCreateOptions } from "../componen
  * Options for customizing modal dialogs during creation. Modals are popup forms that can contain multiple components
  * arranged in action rows. These options allow configuring the modal's title and its component structure.
  */
-interface ModalCreateOptions {
+export interface ModalCreateOptions {
 	/**
 	 * General options applied to all components within the modal. Useful for setting common properties like disabled
 	 * state across all components.

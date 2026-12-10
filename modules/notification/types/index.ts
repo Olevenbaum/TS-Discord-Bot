@@ -1,2 +1,2 @@
-// Named exports
-export type { LogLevel } from "./LogLevel";
+// Type exports
+export type { NotificationOption } from "./NotificationOption";

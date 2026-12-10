@@ -1,4 +1,4 @@
-// Internal class & type imports
+// Class & type imports
 import type { SavedChannelSelectMenuComponent } from "./SavedChannelSelectMenuComponent";
 import type { SavedMentionableSelectMenuComponent } from "./SavedMentionableSelectMenuComponent";
 import type { SavedStringSelectMenuComponent } from "./SavedStringSelectMenuComponent";

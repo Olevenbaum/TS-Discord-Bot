@@ -12,7 +12,7 @@ interface SavedInteractionType {
 	 * trigger this handler.
 	 * @see {@linkcode InteractionType}
 	 */
-	type: InteractionType;
+	readonly type: InteractionType;
 
 	/**
 	 * Executes the interaction handler logic when an interaction of the specified type occurs. Receives the
