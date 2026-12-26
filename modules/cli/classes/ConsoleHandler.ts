@@ -26,10 +26,10 @@ import getTime from "#modules/time";
 
 // Class & type imports
 import type { If } from "#types";
+import type { BlankWindow, ConsoleCommand, LogEntry, Tag, Window } from "../types";
 import { ButtonGroupRenderable } from "./ButtonGroupRenderable";
 import { ButtonRenderable } from "./ButtonRenderable";
 import { CLIView } from "./CLIView";
-import type { BlankWindow, ConsoleCommand, LogEntry, Tag, Window } from "../types";
 
 // Data imports
 import { configuration } from "#variables";

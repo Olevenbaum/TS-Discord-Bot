@@ -2,8 +2,8 @@
 import { BoxRenderable, KeyEvent, MouseEvent, type RenderContext } from "@opentui/core";
 
 // Class & type imports
+import type { ButtonGroupOptions } from "../types";
 import { ButtonRenderable } from "./ButtonRenderable";
-import type { ButtonGroupOptions } from "../types/ButtonGroupOptions";
 
 /**
  * An extended {@linkcode BoxRenderable} containing {@linkcode ButtonRenderable | ButtonRenderables}.
