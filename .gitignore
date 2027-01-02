@@ -2,13 +2,15 @@
 configuration.json
 
 # IDE configuration
-.idea
+.devin
 .fleet
+.idea
 .vscode
 
 # JS files
+*.cjs
 *.js
-*.map.js
+*.mjs
 
 # Log files
 **/**/log
@@ -18,6 +20,7 @@ configuration.json
 # Modules
 node_modules
 bun.lock
+package.lock
 
 # Temporary files
 **/**/temp

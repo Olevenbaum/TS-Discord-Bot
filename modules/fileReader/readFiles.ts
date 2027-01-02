@@ -1,7 +1,7 @@
 // Development environment imports
 import { readdirSync } from "fs";
 import { basename, extname, join } from "path";
-import type { Path } from "typescript/unstable/ast";
+import type { Path } from "#types";
 
 // Module imports
 import { relativePath } from "./relativePath";

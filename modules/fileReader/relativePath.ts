@@ -1,7 +1,7 @@
 // Development environment imports
 import { existsSync } from "fs";
 import { join, relative, resolve } from "path";
-import type { Path } from "typescript/unstable/ast";
+import type { Path } from "#types";
 
 /**
  * Creates the path of a {@linkcode destination | file or directory} relative to {@linkcode relativeTo}.

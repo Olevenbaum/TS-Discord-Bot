@@ -13,7 +13,7 @@ import type { ConsoleCommandStringParameter } from "./ConsoleCommandStringParame
  * @see {@linkcode ConsoleCommandNumberParameter}
  * @see {@linkcode ConsoleCommandStringParameter}
  */
-export type ConsoleCommandParameter =
+type ConsoleCommandParameter =
 	| ConsoleCommandArrayParameter
 	| ConsoleCommandBooleanParameter
 	| ConsoleCommandNumberParameter

@@ -160,9 +160,9 @@ export const chatInputCommand: SavedChatInputCommand = {
 			case "INTERACTION_TYPES":
 				results.push(
 					...interactionTypes
-						.filter((_, interactionType) => interactionType.toUpperCase().includes(option))
+						.filter((_, interactionType) => InteractionType[interactionType].toUpperCase().includes(option))
 						.map((_, interactionType) => ({
-							name: interactionType,
+							name: InteractionType[interactionType],
 							value: interactionType,
 						}))
 						.sort((a, b) => (a.name < b.name ? -1 : 1)),
@@ -255,7 +255,7 @@ export const chatInputCommand: SavedChatInputCommand = {
 				await interaction.reply({
 					content: `Updating application command type${
 						Array.isArray(include.interactionTypes)
-							? ` ${include.interactionTypes.map((interactionType) => bold(interactionType)).join(", ")}`
+							? ` ${include.interactionTypes.map((interactionType) => bold(typeof interactionType === "string" ? interactionType : InteractionType[interactionType])).join(", ")}`
 							: "s"
 					}...`,
 					ephemeral: true,

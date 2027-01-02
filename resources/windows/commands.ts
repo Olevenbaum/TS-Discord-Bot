@@ -80,18 +80,29 @@ const window: BlankWindow = {
 		});
 
 		commandInput.on(InputRenderableEvents.ENTER, (input: string) => {
-			/** Command that was entered */
-			const command = cli.findCommand(input);
+			try {
+				/** Console command that was sent by the user */
+				const command = cli.findCommand(input);
 
-			if (command) {
-				try {
-					cli.findCommand(input)?.execute();
-					commandInput.value = "";
-				} catch (error) {
-					cli.error(error);
+				if (!command) {
+					cli.warn(`Unknown command '${input.trim()}' entered in console`);
+
+					return;
 				}
-			} else {
-				cli.warn(`Unknown command '${input}' entered in console`);
+
+				const result = cli.validateParameters(command, input);
+
+				if (!result.valid) {
+					cli.warn(result.error);
+
+					return;
+				}
+
+				command.execute(...result.values);
+
+				commandInput.value = "";
+			} catch (error) {
+				cli.error(error);
 			}
 		});
 

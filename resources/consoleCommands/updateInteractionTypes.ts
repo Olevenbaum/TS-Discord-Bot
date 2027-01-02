@@ -2,13 +2,13 @@
 import { InteractionType } from "discord.js";
 
 // Module imports
-import { updateInteractionTypes } from "../../modules/update";
+import { updateInteractionTypes } from "#modules/update";
 
 // Class & type imports
-import { ConsoleCommand } from "../../types";
+import { type ConsoleCommand, ConsoleCommandParameterType } from "#modules/cli";
 
 // Data imports
-import { interactionTypes } from "../../resources/variables";
+import { interactionTypes } from "#variables";
 
 /** Console command to update interaction types */
 const consoleCommand: ConsoleCommand = {
@@ -20,12 +20,12 @@ const consoleCommand: ConsoleCommand = {
 				description: "List of interaction types to update",
 				name: "interaction types",
 				options: () => Object.keys(interactionTypes),
-				type: "object",
+				type: ConsoleCommandParameterType.ARRAY,
 			},
 			{
 				description: "Whether all interaction types should be updated regardless of changes",
 				name: "force reload",
-				type: "boolean",
+				type: ConsoleCommandParameterType.BOOLEAN,
 			},
 		],
 	],

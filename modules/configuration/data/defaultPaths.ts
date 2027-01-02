@@ -1,5 +1,5 @@
 // Development environment imports
-import type { Path } from "typescript/unstable/ast";
+import type { Path } from "#types";
 
 // Class & type imports
 import type { OptionalKeys } from "#types";

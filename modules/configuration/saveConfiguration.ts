@@ -1,7 +1,7 @@
 // Development environment imports
 import { writeFile } from "fs/promises";
 import { format, resolveConfig } from "prettier";
-import type { Path } from "typescript/unstable/ast";
+import type { Path } from "#types";
 
 // Module imports
 import { serializeConfiguration } from "./serializeConfiguration";

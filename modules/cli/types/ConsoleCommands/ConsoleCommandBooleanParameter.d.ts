@@ -1,5 +1,6 @@
 // Class & type imports
 import type { ConsoleCommandBaseParameter } from "./ConsoleCommandBaseParameter";
+import { ConsoleCommandParameterType } from "../../classes";
 
 /**
  * Defines a boolean parameter for console commands. Boolean parameters accept `true` / `false` values and are parsed
@@ -7,10 +8,11 @@ import type { ConsoleCommandBaseParameter } from "./ConsoleCommandBaseParameter"
  * type checking.
  * @see {@linkcode ConsoleCommandBaseParameter}
  */
-export interface ConsoleCommandBooleanParameter extends ConsoleCommandBaseParameter {
+interface ConsoleCommandBooleanParameter extends ConsoleCommandBaseParameter {
 	/**
-	 * The data type of the parameter, fixed to `"boolean"`. Indicates that this parameter expects a boolean value.
+	 * The data type of the parameter, fixed to {@linkcode ConsoleCommandParameterType.BOOLEAN}. Indicates that this
+	 * parameter expects a boolean value.
 	 * @override
 	 */
-	readonly type: "boolean";
+	readonly type: ConsoleCommandParameterType.BOOLEAN;
 }

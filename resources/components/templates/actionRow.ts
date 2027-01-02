@@ -2,7 +2,7 @@
 import { ActionRowBuilder, AnyComponentBuilder, ComponentType } from "discord.js";
 
 // Class & type imports
-import { ActionRowCreateOptions, SavedActionRow, SavedMessageComponent, SavedModalComponent } from "../../../types";
+import { ActionRowCreateOptions, SavedActionRow, SavedMessageComponent, SavedModalComponent } from "#types";
 
 // Data imports
 import { components } from "#variables";

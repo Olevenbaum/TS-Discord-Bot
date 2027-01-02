@@ -2,13 +2,13 @@
 import { ApplicationCommandType } from "discord.js";
 
 // Module imports
-import { updateApplicationCommandTypes } from "../../modules/update";
+import { updateApplicationCommandTypes } from "#modules/update";
 
 // Class & type imports
-import { ConsoleCommand } from "../../types";
+import { type ConsoleCommand, ConsoleCommandParameterType } from "#modules/cli";
 
 // Data imports
-import { applicationCommandTypes } from "../../resources/variables";
+import { applicationCommandTypes } from "#variables";
 
 /** Console command to update application command types */
 const consoleCommand: ConsoleCommand = {
@@ -20,12 +20,12 @@ const consoleCommand: ConsoleCommand = {
 				description: "List of application command types to update",
 				name: "application command types",
 				options: () => Object.keys(applicationCommandTypes),
-				type: "object",
+				type: ConsoleCommandParameterType.ARRAY,
 			},
 			{
 				description: "Whether all application command types should be updated regardless of changes",
 				name: "force reload",
-				type: "boolean",
+				type: ConsoleCommandParameterType.BOOLEAN,
 			},
 		],
 	],

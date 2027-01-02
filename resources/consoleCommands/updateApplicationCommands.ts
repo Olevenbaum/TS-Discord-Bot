@@ -2,10 +2,10 @@
 import { ApplicationCommandType } from "discord.js";
 
 // Module imports
-import { updateApplicationCommands } from "../../modules/update";
+import { updateApplicationCommands } from "#modules/update";
 
 // Class & type imports
-import { ConsoleCommand } from "../../types";
+import { type ConsoleCommand, ConsoleCommandParameterType } from "#modules/cli";
 
 // Data imports
 import { applicationCommands } from "#variables";
@@ -27,12 +27,12 @@ const consoleCommand: ConsoleCommand = {
 							),
 						)
 						.flat(),
-				type: "object",
+				type: ConsoleCommandParameterType.ARRAY,
 			},
 			{
 				description: "Whether all application commands should be updated regardless of changes",
 				name: "force reload",
-				type: "boolean",
+				type: ConsoleCommandParameterType.BOOLEAN,
 			},
 		],
 	],

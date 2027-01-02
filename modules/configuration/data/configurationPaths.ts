@@ -1,5 +1,5 @@
 // Development environment imports
-import type { Path } from "typescript/unstable/ast";
+import type { Path } from "#types";
 
 /** Paths of the configuration files, since these paths cannot be in the configuration files itself. */
 export namespace configurationPaths {

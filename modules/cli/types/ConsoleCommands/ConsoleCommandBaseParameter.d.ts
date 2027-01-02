@@ -1,9 +1,11 @@
+import { ConsoleCommandParameterType } from "../../classes";
+
 /**
  * Base interface for all console command parameters. This provides the common properties shared by all parameter types,
  * including metadata and type information used for validation and help text. All specific parameter types extend this
  * interface.
  */
-export interface ConsoleCommandBaseParameter {
+interface ConsoleCommandBaseParameter {
 	/** A human-readable description of what this parameter represents. Used in help text and command documentation. */
 	readonly description: string;
 
@@ -20,5 +22,5 @@ export interface ConsoleCommandBaseParameter {
 	 * The data type of the parameter value. Determines how the parameter is parsed and validated during command
 	 * execution.
 	 */
-	readonly type: "boolean" | "number" | "string" | "object";
+	readonly type: ConsoleCommandParameterType;
 }

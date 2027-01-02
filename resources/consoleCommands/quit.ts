@@ -1,8 +1,8 @@
 // Module imports
-import notify from "../../modules/notification";
+import { LogType, notify } from "#modules/notification";
 
 // Class & type imports
-import { ConsoleCommand } from "../../types";
+import type { ConsoleCommand } from "#modules/cli";
 
 // Data imports
 import { cli, client, database } from "#application";
@@ -14,10 +14,13 @@ const consoleCommand: ConsoleCommand = {
 	name: "QUIT",
 
 	async execute() {
-		await notify("Shutting down...", "INFORMATION", `I'm tired and need to rest... See you! ZzZzZz...`, 6);
+		await notify("Shutting down...", {
+			discordMessage: `I'm tired and need to rest... See you! ZzZzZz...`,
+			type: LogType.INFORMATION,
+		});
 
 		await client.destroy();
-		await database?.close();
+		await database.close();
 
 		cli.saveLogs();
 		cli.destroy();

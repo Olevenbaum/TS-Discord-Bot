@@ -1,5 +1,5 @@
 // Development environment imports
-import type { Path } from "typescript/unstable/ast";
+import type { Path } from "#types";
 
 /**
  * Represents the file and directory paths used throughout the project for loading various bot components and

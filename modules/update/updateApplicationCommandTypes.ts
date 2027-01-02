@@ -30,7 +30,7 @@ export async function updateApplicationCommandTypes(forceReload?: boolean): Prom
  */
 export async function updateApplicationCommandTypes(
 	applicationCommandTypes: ApplicationCommandType[] | (keyof typeof ApplicationCommandType)[],
-	exclude: boolean,
+	exclude?: boolean,
 ): Promise<void>;
 
 export async function updateApplicationCommandTypes(

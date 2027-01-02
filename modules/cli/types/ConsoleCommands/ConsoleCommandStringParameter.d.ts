@@ -1,18 +1,19 @@
 // Class & type imports
 import type { ConsoleCommandBaseParameter } from "./ConsoleCommandBaseParameter";
+import { ConsoleCommandParameterType } from "../../classes";
 
 /**
  * Defines a string parameter for console commands. String parameters accept text values and can optionally restrict
  * values to a predefined set or require them to match a regular expression pattern.
  * @see {@linkcode ConsoleCommandBaseParameter}
  */
-export interface ConsoleCommandStringParameter extends ConsoleCommandBaseParameter {
+interface ConsoleCommandStringParameter extends ConsoleCommandBaseParameter {
 	/**
 	 * Optional list of acceptable values for the parameter. If provided, the parameter value must be one of these
 	 * options. Can be a static array or a function that returns the options dynamically. Useful for parameters with a
 	 * fixed set of choices.
 	 */
-	readonly options?: string[] | (() => string[]);
+	readonly options?: readonly string[] | (() => readonly string[]);
 
 	/**
 	 * Optional regular expression pattern that the parameter value must match. If provided, the value is validated
@@ -22,8 +23,9 @@ export interface ConsoleCommandStringParameter extends ConsoleCommandBaseParamet
 	readonly pattern?: RegExp;
 
 	/**
-	 * The data type of the parameter, fixed to `"string"`. Indicates that this parameter expects a string value.
+	 * The data type of the parameter, fixed to {@linkcode ConsoleCommandParameterType.STRING}. Indicates that this
+	 * parameter expects a string value.
 	 * @override
 	 */
-	readonly type: "string";
+	readonly type: ConsoleCommandParameterType.STRING;
 }

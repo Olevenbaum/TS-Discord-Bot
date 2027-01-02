@@ -1,6 +1,6 @@
 // Development environment imports
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "fs";
-import type { Path } from "typescript/unstable/ast";
+import type { Path } from "#types";
 
 // External library imports
 import {
@@ -30,6 +30,7 @@ import type { BlankWindow, ConsoleCommand, LogEntry, Tag, Window } from "../type
 import { ButtonGroupRenderable } from "./ButtonGroupRenderable";
 import { ButtonRenderable } from "./ButtonRenderable";
 import { CLIView } from "./CLIView";
+import { validateParameters as validateCommandParameters, type ParameterValidationResult } from "../validateParameters";
 
 // Data imports
 import { configuration } from "#variables";
@@ -418,12 +419,12 @@ export class ConsoleHandler<Ready extends boolean = boolean> {
 		input = input.trim();
 
 		/** Command name without whitespace or parameters */
-		const partialCommandName = input.slice(0, input.includes(" ") ? input.indexOf(" ") : undefined).toUpperCase();
+		const commandName = input.split(/\s+/, 1)[0]!.toUpperCase();
 
 		return this._commands.find(
 			(command) =>
-				command.name.toUpperCase() === partialCommandName ||
-				command.aliases?.some((commandAlias) => commandAlias.toUpperCase() === partialCommandName),
+				command.name.toUpperCase() === commandName ||
+				command.aliases?.some((commandAlias) => commandAlias.toUpperCase() === commandName),
 		);
 	}
 
@@ -663,6 +664,14 @@ export class ConsoleHandler<Ready extends boolean = boolean> {
 				this.content?.add(this.windows.get(this.view)!.content);
 			});
 		}
+	}
+
+	/** Validates the arguments in a command line against that command's parameter definitions. */
+	public validateParameters(command: ConsoleCommand, input: string): ParameterValidationResult {
+		input = input.trim();
+		const commandEnd = input.search(/\s/);
+		const argumentsInput = commandEnd === -1 ? "" : input.slice(commandEnd).trim();
+		return validateCommandParameters(command.parameters, argumentsInput);
 	}
 
 	/**
